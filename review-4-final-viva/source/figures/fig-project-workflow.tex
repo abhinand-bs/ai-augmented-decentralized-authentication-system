@@ -1,0 +1,25 @@
+\documentclass[border=10pt]{standalone}
+\input{diag-preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{stage/.style={comp=4.4cm, minimum height=2.3cm},
+         num/.style={circle, draw=black, line width=0.8pt, fill=black, text=white, font=\small\bfseries, inner sep=1.5pt, minimum size=0.6cm}}
+
+\node[stage] (a) at (0,0)    {\textbf{Connect Wallet}\\user connects the\\MetaMask wallet};
+\node[stage] (b) at (5.6,0)  {\textbf{Register}\\backend records the wallet\\on the blockchain};
+\node[stage] (c) at (11.2,0) {\textbf{Sign In}\\user signs a one-time\\challenge; risk is checked};
+\node[stage] (d) at (11.2,-3.4) {\textbf{Use the App}\\dashboard, history,\\sessions, second step};
+\node[stage] (e) at (5.6,-3.4)  {\textbf{Monitor}\\administrator reviews\\events and risk scores};
+\node[stage] (f) at (0,-3.4)    {\textbf{Revoke}\\administrator revokes a wallet\\on the blockchain; the\\wallet is signed out};
+
+\foreach \n/\k in {a/1,b/2,c/3,d/4,e/5,f/6} { \node[num] at (\n.north west) {\k}; }
+
+\draw[arrow] (a) -- (b);
+\draw[arrow] (b) -- (c);
+\draw[arrow] (c) -- (d);
+\draw[arrow] (d) -- (e);
+\draw[arrow] (e) -- (f);
+
+\diagcaption{Project Workflow Diagram}{The main stages of BlockAuth, from connecting a wallet to an administrator revoking it.}
+\end{tikzpicture}
+\end{document}

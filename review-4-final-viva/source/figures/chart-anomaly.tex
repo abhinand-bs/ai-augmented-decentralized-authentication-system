@@ -1,0 +1,24 @@
+\documentclass[border=6pt]{standalone}
+\input{chart-preamble}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=15cm, height=6.8cm,
+  ybar=2pt, bar width=16pt,
+  ymin=0, ymax=118,
+  ylabel={per cent},
+  symbolic x coords={b,a1,a2,a3,a4},
+  xtick=data,
+  xticklabels={{Ordinary sign-ins\\(false positives)}, {New device + new\\network, odd hour}, {Failure burst,\\then success}, {Many addresses\\for one wallet}, {Device shared with\\a flagged wallet}},
+  xticklabel style={align=center, font=\scriptsize},
+  enlarge x limits=0.12,
+  nodes near coords, nodes near coords style={font=\scriptsize\sansmath},
+  legend style={at={(0.5,1.03)}, anchor=south}, legend columns=2,
+]
+\addplot[fill=black!80, draw=black] coordinates {(b,2.85) (a1,100) (a2,23.5) (a3,13.25) (a4,100)};
+\addplot[fill=black!25, draw=black] coordinates {(a1,100) (a2,93.6) (a3,90.8) (a4,99.5)};
+\legend{flagged as unusual at threshold 0.6, AUC $\times$ 100 against ordinary sign-ins}
+\end{axis}
+\chartcaption{Anomaly Model Evaluation (Synthetic Data Only)}{2,000 generated sign-ins per group (AnomalyEvaluationTest, re-run on 2 Dec 2026).\\These numbers describe test data made by the project, not real users.}
+\end{tikzpicture}
+\end{document}

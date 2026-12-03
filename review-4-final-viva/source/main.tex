@@ -1,0 +1,766 @@
+% BlockAuth - Mini Project (CSE7102) Review-4 Final Viva document.
+% Build: pdflatex main.tex (twice). Diagrams and charts: figures/*.tex (sh figures/build.sh <name>).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[a4paper, left=2.2cm, right=2.2cm, top=2.6cm, bottom=2.4cm, headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{needspace}
+\usepackage{float}
+
+\usepackage{ragged2e}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\emergencystretch=3em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\setlist{itemsep=2pt, topsep=3pt, leftmargin=1.4em}
+
+% ---------------------------------------------------------------- page style
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Mini Project (CSE7102) \textendash{} Review-4 Final Viva}
+\fancyhead[R]{\small BlockAuth}
+\fancyfoot[C]{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ---------------------------------------------------------------- headings
+\titleformat{\section}[block]{\LARGE\bfseries}{\thesection.}{0.5em}{}[{\vspace{2pt}\titlerule[1pt]}]
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{14pt}{4pt}
+\titleformat{\subsubsection}{\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt}{2pt}
+
+% ---------------------------------------------------------------- helpers
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\head}{\rowcolor{black!12}}
+\newcommand{\RC}{\textbf{Requires Confirmation}}
+\newcommand{\NA}{\textbf{Not Available}}
+
+% Diagram or chart: the image already carries its title and caption below the drawing.
+\newcommand{\diagram}[2][\textwidth]{%
+  \begin{center}\includegraphics[max width=#1, max height=0.80\textheight]{figures/#2.pdf}\end{center}}
+
+% Screenshot with a caption and its source directly below.
+\newcommand{\shot}[4][0.92\textwidth]{%
+  \par\begin{center}\begin{minipage}{\textwidth}\centering
+  \fbox{\includegraphics[width=#1]{screenshots/#2}}\\[5pt]
+  \parbox{0.92\textwidth}{\centering\small\textbf{#3}\\[1pt]{\footnotesize #4}}
+  \end{minipage}\end{center}}
+
+% A short boxed note
+\newcommand{\note}[1]{%
+  \begin{center}\fbox{\parbox{0.95\textwidth}{\small #1}}\end{center}}
+
+\lstset{basicstyle=\ttfamily\footnotesize, frame=single, rulecolor=\color{black}, columns=fullflexible,
+        keepspaces=true, showstringspaces=false, breaklines=true, xleftmargin=4pt, xrightmargin=4pt,
+        tabsize=4, numbers=none, aboveskip=6pt, belowskip=4pt}
+
+\begin{document}
+\RaggedRight
+\setlength{\parindent}{0pt}
+
+% ======================================================================= COVER
+\thispagestyle{empty}
+\begin{center}
+\includegraphics[width=0.62\textwidth]{figures/presidency-logo-gray.png}\\[10pt]
+{\large\bfseries School of Computer Science and Engineering}\\[16pt]
+{\Large\bfseries Mini Project (CSE7102)}\\[4pt]
+{\large\bfseries REVIEW-4 \textendash{} FINAL VIVA}\\[4pt]
+{\normalsize Presentation date: 03-12-2026}\\[18pt]
+\rule{\textwidth}{1pt}\\[10pt]
+{\huge\bfseries AI-Augmented Decentralized\\[4pt] Authentication System}\\[8pt]
+{\Large BlockAuth: passwordless sign-in with blockchain wallets\\ and risk-based checks}\\[10pt]
+\rule{\textwidth}{1pt}
+\end{center}
+
+\vspace{6pt}
+{\small
+\begin{tabularx}{\textwidth}{@{}L{5.6cm}Y@{}}
+\textbf{Project ID} & \RC \\
+\textbf{Panel No.} & \RC \\
+\textbf{Name of the Program(s)} & \RC \\
+\textbf{Name of the HoD (Team Leader's)} & \RC \\
+\textbf{Name of the Program Project Coordinator (Team Leader's)} & \RC \\
+\textbf{Name of the School Project Coordinators} & Mr.\ Muthuraju V \\
+\end{tabularx}}
+
+\vspace{8pt}
+\textbf{Group members}\\[2pt]
+{\small
+\begin{tabularx}{\textwidth}{|c|Y|Y|}
+\hline
+\head \textbf{Sl.No} & \textbf{Student Name} & \textbf{Roll Number} \\ \hline
+1 & Karthik R Nair & \RC \\ \hline
+2 & Sunny Singh & \RC \\ \hline
+3 & Abhinand Baiju Smitha & \RC \\ \hline
+\end{tabularx}}
+
+\vspace{10pt}
+\textbf{Under the supervision of}\\[2pt]
+{\small Name: \RC\\
+Designation (Professor / Associate Professor / Assistant Professor): \RC\\
+School of Computer Science and Engineering, Presidency University}
+
+\vfill
+{\footnotesize Member names are taken from the project's \texttt{README.md} (section ``Team'') and match the Git commit authors.
+The project ID, panel number, supervisor, program, HoD, program coordinator and roll numbers are not recorded anywhere in the
+project and must be filled in by the team. The school project coordinator's name is taken from the official template.}
+
+% ======================================================================= INDEX
+\clearpage
+\section*{Index}
+\addcontentsline{toc}{section}{Index}
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\textwidth}{@{}l Y r@{}}
+\toprule
+\textbf{No.} & \textbf{Section} & \textbf{Page} \\ \midrule
+1 & Problem Statement & \pageref{sec:problem} \\
+2 & Objectives & \pageref{sec:objectives} \\
+3 & Literature / Research Understanding & \pageref{sec:literature} \\
+4 & Methodology and Architecture & \pageref{sec:method} \\
+5 & Implementation & \pageref{sec:impl} \\
+6 & Results and Discussion & \pageref{sec:results} \\
+7 & GitHub Link & \pageref{sec:github} \\
+8 & Conclusion & \pageref{sec:conclusion} \\
+9 & References & \pageref{sec:references} \\
+\midrule
+ & Thank You & \pageref{sec:thanks} \\
+\bottomrule
+\end{tabularx}}
+
+\note{\textbf{Note on the template.} The template's index slide lists eight topics and does not list
+``Literature/research understanding'', but the template has a separate slide for it (slide 6). It is included here as section 3,
+in the same position as in the template.}
+
+% ======================================================================= 1 PROBLEM
+\clearpage
+\section{Problem Statement}\label{sec:problem}
+
+\subsection*{What is the problem?}
+Almost every website asks people to sign in with a username and a password. This simple method causes many problems:
+
+\begin{itemize}
+\item \textbf{People reuse passwords.} Most people find it hard to remember many passwords, so they use the same or similar
+      passwords on many websites. When one website is hacked, attackers try the stolen passwords on other websites
+      \cite{das2014}.
+\item \textbf{Websites must store password data.} Every website keeps a stored copy of each user's password (in a scrambled
+      form). This stored data is a target for attackers, and a single leak can affect thousands of users.
+\item \textbf{Passwords are hard to replace.} Researchers have compared many new sign-in methods and found that no single method
+      easily replaces passwords in every way \cite{bonneau2012}.
+\end{itemize}
+
+A newer way to sign in uses a \textbf{crypto wallet} such as MetaMask. Instead of typing a password, the user proves that they own
+the wallet by approving (``signing'') a one-time message. The website does not need to store any password at all \cite{eip4361}.
+
+But wallet sign-in on its own is not enough for a real system. It only proves that the person has the wallet. It does not answer
+other important questions:
+
+\begin{enumerate}
+\item \textbf{Is this wallet still allowed to sign in?} If an account is blocked inside an ordinary database, a person with access
+      to that database can quietly unblock it, and nobody may ever notice.
+\item \textbf{Does this sign-in look normal?} If someone steals a wallet or uses a stolen computer, the sign-in looks exactly like
+      the real owner's sign-in.
+\item \textbf{What if an administrator's browser is taken over?} An attacker who takes over a signed-in administrator's browser
+      could block users or switch off protections with a few clicks.
+\end{enumerate}
+
+\subsection*{Why does this problem exist?}
+People today have dozens of accounts, so weak and reused passwords are common. Wallet sign-in removes the password, but the
+existing standard only describes the message to sign \cite{eip4361}. It does not include trusted blocking, risk checks or
+extra protection for administrators, so each website has to build these parts itself.
+
+\subsection*{Who is affected?}
+\begin{itemize}
+\item \textbf{Users}, whose accounts can be taken over through stolen or reused passwords.
+\item \textbf{Administrators}, who need to block a stolen account quickly and need a record they can trust.
+\item \textbf{Organisations}, which must protect user accounts and keep a record of every sign-in \cite{nist80063b}.
+\end{itemize}
+
+\subsection*{Why is our project needed?}
+Our project, \textbf{BlockAuth}, brings the missing parts together in one working system: wallet sign-in with no password,
+each wallet's status recorded on a blockchain where changes cannot be hidden, a risk check on every sign-in with an extra code
+when needed, extra confirmation for administrator actions, and a record of every attempt.
+
+% ======================================================================= 2 OBJECTIVES
+\clearpage
+\section{Objectives}\label{sec:objectives}
+
+These are the main goals of BlockAuth, taken from what the project's code and documentation set out to do. (The objective list
+submitted at the start of the project is not stored in the repository, so the exact wording \textbf{requires confirmation}
+against the team's earlier review documents.)
+
+\subsection*{Objective 1: Sign in without a password}
+Let users register and sign in using only their MetaMask wallet. The website should never store a password or any other sign-in
+secret.
+
+\subsection*{Objective 2: Keep account status on the blockchain}
+Record whether each wallet is \emph{active} or \emph{revoked} (blocked) in a smart contract on the blockchain. A blocked wallet
+must be refused at its next sign-in, and every change must leave a permanent public record.
+
+\subsection*{Objective 3: Check the risk of every sign-in}
+Give every sign-in a \emph{trust score} based on simple warning signs (a new device, a new network, earlier failed attempts, a
+suspicious wallet). Allow safe sign-ins straight away, ask for an extra code when the risk is higher, and refuse sign-ins that
+look dangerous. Add a small AI model that learns what normal sign-ins look like and points out unusual ones.
+
+\subsection*{Objective 4: Protect administrator actions}
+Make important administrator actions (such as blocking a wallet or creating an access key) require a fresh wallet confirmation.
+Make actions that give access back wait for a fixed time so they can be cancelled, and provide an emergency stop.
+
+\subsection*{Objective 5: Record everything and show it clearly}
+Record every sign-in, every refusal and every detected attack, and show this information to administrators on a dashboard.
+
+% ======================================================================= 3 LITERATURE
+\clearpage
+\section{Literature / Research Understanding}\label{sec:literature}
+
+Before building BlockAuth, we studied existing research and existing sign-in solutions. Each one solves part of the problem,
+but none of them solves all of it.
+
+\subsection{Research on passwords}
+Large studies show that people often reuse the same password, or change it only slightly, across many websites. Attackers use
+this: a password stolen from one website is tried on others \cite{das2014}. Another well-known study compared many proposed
+replacements for passwords on usability, ease of use for websites, and security, and found that none of them was better in
+every way \cite{bonneau2012}. Official guidelines from NIST explain how sign-in systems should limit repeated guessing and use
+one-time codes \cite{nist80063b}.
+
+\emph{Limitation:} these studies explain the problem well, but they do not offer a ready system without passwords.
+
+\subsection{Signing in with a crypto wallet}
+``Sign-In with Ethereum'' is a standard that defines what the one-time message looks like when a user signs in with a wallet
+\cite{eip4361}, and EIP-191 defines how a wallet signs such a message \cite{eip191}.
+
+\emph{Limitation:} the standard only describes the message. It does not say how to block a wallet, how to spot a risky sign-in,
+or how to add a second check.
+
+\subsection{Passwordless sign-in with security keys}
+WebAuthn is a web standard that lets people sign in with a fingerprint, a phone or a security key instead of a password
+\cite{webauthn2}.
+
+\emph{Limitation:} whether an account is active or blocked is still kept in the website's own database, where it can be changed
+without any public record.
+
+\subsection{Risk-based sign-in checks}
+Large companies check each sign-in for warning signs such as a new device or an unusual location. One study built a statistical
+model of genuine logins using real login history \cite{freeman2016}. Another study tested several big online services and found
+that they use such checks, but do not explain how they work \cite{wiefling2019}.
+
+\emph{Limitation:} these systems are closed, need a lot of real login data, and still depend on passwords.
+
+\subsection{Finding unusual activity with AI}
+\emph{Isolation Forest} is a well-known AI method for finding unusual items. It does not need examples of attacks: it learns
+what normal data looks like and gives a higher score to items that are easy to separate from the rest \cite{liu2008}.
+
+\emph{Limitation:} it is weaker when something is unusual in only one or two ways. We saw the same weakness in our own tests,
+which is why BlockAuth uses it only as a helper next to fixed rules.
+
+\subsection{Identity on the blockchain}
+A blockchain is a shared record in which every change is a recorded transaction that cannot be quietly edited
+\cite{nakamoto2008, wood2014}. A review of blockchain identity systems found open problems in recovering lost keys, privacy and
+ease of use \cite{dunphy2018}. A survey of smart contracts found that cost and programming mistakes are the main risks
+\cite{rouhani2019}.
+
+\emph{Limitation:} storing personal data on a blockchain is risky, and smart contracts must be kept small and well tested.
+
+\subsection{Summary: what BlockAuth adds}
+{\small
+\begin{tabularx}{\textwidth}{|L{3.6cm}|Y|Y|}
+\hline
+\head \textbf{Existing solution} & \textbf{What is missing} & \textbf{What BlockAuth adds} \\ \hline
+Passwords & Reuse, leaks, stored secrets & No password at all; sign-in with a wallet \\ \hline
+Wallet sign-in standard & No blocking, no risk check, no extra code & Wallet status on the blockchain, trust score, optional second step \\ \hline
+Security keys (WebAuthn) & Account status kept in one database & Block and unblock are public blockchain records \\ \hline
+Risk checks at big companies & Closed and password based & Open rules whose reasons are shown to administrators \\ \hline
+Blockchain identity systems & Privacy concerns & Only the wallet's status is on the blockchain, never personal data \\ \hline
+\end{tabularx}}
+
+% ======================================================================= 4 METHODOLOGY
+\clearpage
+\section{Methodology and Architecture}\label{sec:method}
+
+\subsection{Our approach}
+The main idea of BlockAuth is simple:
+
+\begin{enumerate}
+\item \textbf{Prove you own the wallet.} Instead of a password, the user approves a one-time message in MetaMask. This proves
+      they own the wallet. It is not a payment and costs the user nothing.
+\item \textbf{Check the blockchain.} The system asks a smart contract on the blockchain whether this wallet is registered and
+      still active.
+\item \textbf{Check the risk.} The system looks at warning signs, such as a new device, and gives the sign-in a trust score.
+\item \textbf{Decide.} A safe sign-in is let in. A riskier one needs a 6-digit code from an authenticator app. A dangerous one is
+      refused.
+\item \textbf{Record it.} Every result is saved, so administrators can see what happened.
+\end{enumerate}
+
+\subsection{The main parts of the system}
+\begin{itemize}
+\item \textbf{Web App (the website).} The pages that users and administrators see in their browser: register, sign in,
+      dashboard, history, account security, and the administrator pages.
+\item \textbf{MetaMask Wallet.} A browser extension that holds the user's private key. It signs messages when the user agrees.
+      The private key never leaves MetaMask.
+\item \textbf{Backend Server.} The ``brain'' of the system. It creates the one-time messages, checks signatures, calculates the
+      trust score, manages sessions and carries out administrator actions.
+\item \textbf{Database.} Stores users, sessions, devices, sign-in history and security events. It never stores passwords.
+\item \textbf{Smart Contract (WalletRegistry).} A small program on the Ethereum blockchain that records each wallet's status:
+      not registered, active or revoked.
+\item \textbf{Optional parts.} An e-mail server for sign-in alerts, and Redis for running more than one copy of the server.
+\end{itemize}
+
+\clearpage
+\subsection{System architecture}
+The diagram shows how the parts connect. The user works only with the web app and MetaMask. The web app sends every request to
+the backend server. Each request first passes the security filters, which block oversized requests, too many requests from one
+address, requests from other websites and expired sessions. The backend keeps its records in the database and reads and writes
+each wallet's status on the blockchain. A separate ``guardian'' key, kept offline, can pause the contract in an emergency.
+
+\diagram{fig-architecture}
+
+\needspace{7cm}
+\subsection{How a user uses BlockAuth}
+\diagram{fig-project-workflow}
+
+\begin{enumerate}
+\item \textbf{Connect wallet.} The user opens the website and connects MetaMask.
+\item \textbf{Register.} The user signs a one-time message. The server checks it and records the wallet as ``active'' on the
+      blockchain. The user pays nothing; the server sends the blockchain transaction.
+\item \textbf{Sign in.} Each time, the user signs a new one-time message. The server checks the signature, the blockchain
+      status and the trust score.
+\item \textbf{Use the app.} The user sees their dashboard, sign-in history, wallet status, sessions and devices, and can turn on
+      the second step (6-digit codes).
+\item \textbf{Monitor.} An administrator sees statistics, security events and the risk score of every sign-in.
+\item \textbf{Revoke.} If a wallet is stolen or misused, the administrator revokes it on the blockchain. Its sessions end and it
+      cannot sign in again until it is reactivated.
+\end{enumerate}
+
+\clearpage
+\subsection{What happens during a sign-in}
+\diagram{fig-login-workflow}
+
+\textbf{Security checks.} The one-time message must be new, unused and less than 2 minutes old. The signature must come from the
+claimed wallet. The wallet must be active on the blockchain, and sign-ins must not be paused by an administrator. If any check
+fails, the sign-in is refused and recorded.
+
+\needspace{6cm}
+\textbf{Trust score.} Every sign-in starts with 100 points. Points are taken away for warning signs:
+
+{\small
+\begin{tabularx}{\textwidth}{|Y|c|}
+\hline
+\head \textbf{Warning sign} & \textbf{Points taken away} \\ \hline
+The wallet signs in from a device (browser) it has not used before & 30 \\ \hline
+The wallet signs in from a network (internet address) it has not used before & 20 \\ \hline
+An administrator has marked the wallet as suspicious & 35 \\ \hline
+3 or more failed attempts came from the same address in the last hour & 25 \\ \hline
+The device was also used by a wallet marked as suspicious & 35 \\ \hline
+\end{tabularx}}
+
+The very first sign-in of a new wallet has no history yet, so ``new device'' and ``new network'' are not counted then.
+
+\textbf{Decision.} With 90 points or more, the user is signed in. Below 90, a user who has turned on the second step must type a
+6-digit code from an authenticator app (or a backup code). A user without the second step is let in with 50 to 89 points and
+refused below 50.
+
+\textbf{AI helper.} Next to these rules, an AI model (Isolation Forest) gives each sign-in an ``unusual'' score. By default it only
+shows this score to administrators and does not change any decision. In the server settings it can be switched to a mode in
+which the AI can lower the trust score by up to 30 points, but it can never raise it.
+
+\needspace{8cm}
+\subsection{How data moves through the system}
+\diagram{fig-dataflow}
+
+The user sends signed messages and codes; the administrator sends signed actions. The backend writes wallets to the blockchain
+when they register or are revoked, and reads their status at every sign-in. A background check runs every 15 seconds, so a wallet
+that was revoked on the blockchain is signed out within about 15 seconds. All other records are kept in the database.
+
+\subsection{Wallet status on the blockchain}
+\diagram{fig-contract-states}
+
+A wallet can be registered only once. Revoking takes effect at once. Giving access back always waits a fixed time (10 minutes
+by default), and during that time the request can be cancelled. This means that even if someone steals the server's key, they
+cannot quietly give access back to a blocked wallet.
+
+% ======================================================================= 5 IMPLEMENTATION
+\clearpage
+\section{Implementation}\label{sec:impl}
+
+\subsection{What we built}
+We built a complete, working sign-in system made of three parts:
+\begin{itemize}
+\item a \textbf{website} with 11 pages for users and administrators,
+\item a \textbf{backend server} that does all the checks and keeps the records, and
+\item a \textbf{smart contract} on the Ethereum blockchain that stores each wallet's status.
+\end{itemize}
+
+\subsection{Features for users}
+\begin{itemize}
+\item \textbf{Register with a wallet.} The user connects MetaMask and signs a message. The wallet is recorded on the blockchain and
+      a transaction number is shown as proof. The wallets listed in the server settings become administrators; all others are
+      normal users.
+\item \textbf{Sign in with a wallet.} The user signs a fresh one-time message. Each message works only once and expires after 2
+      minutes, so a copied message cannot be used again.
+\item \textbf{Second step (optional).} The user can turn on 6-digit codes from an authenticator app and receives 10 one-time
+      backup codes. After the code is entered on a device, that device is trusted for 30 days.
+\item \textbf{Sessions and devices.} The user can see every browser where they are signed in and every device they have used,
+      sign out any one of them, or sign out everywhere else.
+\item \textbf{New sign-in alerts.} When the wallet signs in on a new device, the user sees an alert with the buttons ``This was
+      me'' and ``This was not me''. ``This was not me'' signs that device out. Alerts can also be sent by e-mail after the user
+      confirms their address with a code.
+\item \textbf{History and wallet status.} The user can see their own sign-in history and check their wallet's status directly
+      on the blockchain.
+\end{itemize}
+
+\subsection{Features for administrators}
+\begin{itemize}
+\item \textbf{Dashboard.} Totals of users, active and revoked wallets, successful and failed sign-ins, and detected attacks.
+\item \textbf{Security monitoring.} Three lists: security events (attacks that were stopped), authentication events (every
+      registration, sign-in and change), and sign-in risk (the score, decision and reasons for every sign-in).
+\item \textbf{Wallet management.} Check any wallet on the blockchain, revoke a wallet at once, or request its reactivation.
+      Reactivation waits before it happens, and any administrator can cancel it.
+\item \textbf{Suspicious wallets.} Mark a wallet as suspicious, which lowers the trust score of its sign-ins and of wallets that
+      share a device with it.
+\item \textbf{Emergency stop.} Pause new registrations and reactivations, and optionally user sign-ins. It also pauses the smart
+      contract. Lifting the stop waits like other actions that give access back.
+\item \textbf{Read-only access keys.} Create keys that let scripts read reports, limited to chosen data and valid for at most 90
+      days.
+\end{itemize}
+
+\subsection{Protection that works in the background}
+\begin{itemize}
+\item \textbf{Fresh confirmation for risky actions.} 15 sensitive actions, such as revoking a wallet, starting the emergency stop
+      or turning off the second step, need a new MetaMask signature even when the person is already signed in.
+\item \textbf{Limits on repeated attempts.} Too many requests from one address are refused. After 10 failed sign-in attempts in
+      15 minutes, the address is blocked for 15 minutes.
+\item \textbf{Session checks.} Every request checks again that the session and the user are still valid, so a revoked wallet is
+      signed out at its next request.
+\item \textbf{Attack recording.} 16 kinds of attack are detected and recorded, for example reusing an old message, a forged
+      signature, a blocked wallet trying to sign in, or a normal user trying to open an administrator page.
+\end{itemize}
+
+\subsection{Main tools used}
+Java with Spring Boot for the server \cite{springboot}; Web3j to talk to the blockchain \cite{web3j}; Solidity \cite{solidity} and
+Hardhat \cite{hardhat} for the smart contract; React for the website \cite{react}; PostgreSQL for the database; and the Ethereum
+standards for signed messages, addresses and transactions \cite{eip191, eip55, eip1559}. Second-step codes follow the TOTP
+standard \cite{rfc6238}.
+
+\clearpage
+\subsection{Screenshots of the working project}
+These screenshots were taken while BlockAuth was running with all of its parts. They are shown in greyscale, and some are
+cropped. In that test, MetaMask was replaced by a small test helper that signs with real wallet keys.
+
+\shot[0.80\textwidth]{feature-04-risk-decision-login-refused.png}{Screenshot 1: Login page \textendash{} a risky sign-in refused}
+  {Source: \texttt{BlockAuth-Feature-Screenshots/04-risk-decision-login-refused.png} (cropped on the right)}
+
+\shot[0.78\textwidth]{live-06-second-step-totp-prompt.png}{Screenshot 2: Second step requested after a medium-risk sign-in}
+  {Source: \texttt{BlockAuth-Live-Test-Screenshots/06-second-step-totp-prompt.png} (live test, 24 Nov 2026; the code shown had
+  already expired)}
+
+\shot[0.80\textwidth]{live-07-device-tracking-and-new-sign-in-alert.png}{Screenshot 3: Account security \textendash{} new sign-in alert, sessions and devices}
+  {Source: \texttt{BlockAuth-Live-Test-Screenshots/07-device-tracking-and-new-sign-in-alert.png} (cropped at the bottom)}
+
+\shot[0.80\textwidth]{live-05-new-device-alert-email-in-mailpit.png}{Screenshot 4: New-device alert e-mail received in Mailpit (local mail catcher)}
+  {Source: \texttt{BlockAuth-Live-Test-Screenshots/05-new-device-alert-email-in-mailpit.png}}
+
+\shot[0.62\textwidth]{live-02-admin-dashboard-statistics.png}{Screenshot 5: Admin dashboard with totals of wallets, sign-ins and security events}
+  {Source: \texttt{BlockAuth-Live-Test-Screenshots/02-admin-dashboard-statistics.png}}
+
+\shot[0.92\textwidth]{live-01-risk-assessments-score-factors-decision.png}{Screenshot 6: Sign-in risk list \textendash{} rule score, anomaly score, final score, decision and reasons}
+  {Source: \texttt{BlockAuth-Live-Test-Screenshots/01-risk-assessments-score-factors-decision.png} (cropped to the table)}
+
+\shot[0.92\textwidth]{live-03-anomaly-model-enforce-combined-score.png}{Screenshot 7: Enforce mode \textendash{} the anomaly model lowers the score (100 to 93, 50 to 42 refused)}
+  {Source: \texttt{BlockAuth-Live-Test-Screenshots/03-anomaly-model-enforce-combined-score.png} (cropped to the model card and table)}
+
+\shot[0.92\textwidth]{feature-08-blockchain-transaction-eip1559.png}{Screenshot 8: Wallet management \textendash{} a wallet revoked on the blockchain, with its transaction hash}
+  {Source: \texttt{BlockAuth-Feature-Screenshots/08-blockchain-transaction-eip1559.png}}
+
+\shot[0.70\textwidth]{live-10-emergency-stop-lifted-after-delay.png}{Screenshot 9: Controls \textendash{} emergency stop and a delayed ``lift'' action carried out after its waiting time}
+  {Source: \texttt{BlockAuth-Live-Test-Screenshots/10-emergency-stop-lifted-after-delay.png} (cropped at the bottom)}
+
+\clearpage
+\subsection{Testing and current status}
+\textbf{Testing.} Every part of the project has automated tests: the smart contract, the server, and the website. In the last
+full run (24 Nov 2026) all 588 tests passed, and the automatic checks on GitHub also passed. We re-ran the contract, server and
+website unit tests on 2 Dec 2026 and they passed again. We also tested the whole system together in a browser, trying 16
+different risk situations.
+
+\textbf{Completion.} All 16 planned features listed in this section are built and working (100\% of the planned features). The
+project as a whole is \textbf{not} fully complete yet. These items are still open:
+\begin{itemize}
+\item a usability study with real people (no participants yet);
+\item testing the AI model on real sign-ins (so far it has been tested only on generated test data);
+\item a test with the real MetaMask extension recorded in the project (the full-system test used a signing helper);
+\item adding the PPT, the project report and the IEEE paper to GitHub (see section 7).
+\end{itemize}
+
+% ======================================================================= 6 RESULTS
+\clearpage
+\section{Results and Discussion}\label{sec:results}
+
+\subsection{What BlockAuth successfully does}
+\begin{itemize}
+\item Users register and sign in with a MetaMask wallet only. No password is created or stored anywhere.
+\item Every registered wallet is recorded on the blockchain, and the website shows the transaction number as proof.
+\item An administrator can revoke a wallet. The wallet is signed out and refused at its next sign-in, and the revocation is a
+      permanent blockchain record.
+\item Every sign-in gets a trust score with clear reasons, and the system allows it, asks for a code, or refuses it.
+\item Users are warned about sign-ins from new devices, on screen and optionally by e-mail.
+\item Administrators see every sign-in, every refusal and every attack on one dashboard.
+\end{itemize}
+
+\subsection{Results of the full-system test}
+We ran the complete system in a browser and tried different situations. The table shows some of them. In every situation BlockAuth
+made the expected decision; all 16 tested situations passed.
+
+{\small
+\begin{tabularx}{\textwidth}{|Y|c|L{5.2cm}|}
+\hline
+\head \textbf{Situation} & \textbf{Trust score} & \textbf{What BlockAuth did} \\ \hline
+First sign-in after registering & 100 & Signed in straight away \\ \hline
+Same user on a new device & 70 & Signed in (no second step turned on) \\ \hline
+New device and new network together & 50 & Signed in, at the lowest allowed score \\ \hline
+Several failed attempts from one address, then a new device there & 25 & Refused \\ \hline
+User with the second step on, new device & 70 & Asked for the 6-digit code; signed in after the correct code \\ \hline
+Wallet marked as suspicious, on a new device & 35 & Refused \\ \hline
+Device that a suspicious wallet had also used & 35 & Asked for the 6-digit code \\ \hline
+Wallet revoked by the administrator & \textendash{} & Refused: ``This wallet has been revoked by an administrator'' \\ \hline
+Emergency stop switched on & \textendash{} & Normal users refused; the stop was lifted only after its waiting time \\ \hline
+\end{tabularx}}
+
+\subsection{Problems solved}
+{\small
+\begin{tabularx}{\textwidth}{|L{5.4cm}|Y|}
+\hline
+\head \textbf{Problem} & \textbf{How BlockAuth solves it} \\ \hline
+Stolen or reused passwords & There are no passwords; only the wallet owner can sign the message \\ \hline
+Leaked password databases & The database holds only public wallet addresses, never a sign-in secret \\ \hline
+Copied sign-in messages & Every message works once and expires after 2 minutes \\ \hline
+Blocking that can be undone quietly & Block and unblock are public blockchain records, and unblocking always waits \\ \hline
+Stolen wallet or device & Trust score, second step and new-device alerts \\ \hline
+Taken-over administrator browser & Fresh wallet confirmation for every sensitive action \\ \hline
+Repeated guessing & Limits on attempts and a 15-minute block after 10 failures \\ \hline
+\end{tabularx}}
+
+\subsection{What we achieved}
+\begin{itemize}
+\item All 16 planned features work, and all 588 automated tests passed.
+\item The smart contract is deployed on Sepolia, the public Ethereum test network, and registrations worked there.
+\item On the local setup, the system handled 100 users signing in at the same time without a single failed sign-in.
+\item The limits on repeated attempts work: when 100 sign-ins were sent at once from one address, only 10 were allowed.
+\end{itemize}
+
+\subsection{What still needs work}
+\begin{itemize}
+\item The AI model has only been tested on generated data, so by default it only gives advice and does not change decisions.
+\item In the test on the Sepolia network, some revocations did not run and a few sign-ins failed under heavy load. We have not
+      yet found the cause (\RC).
+\item There is no user study yet, so we cannot yet compare how easy BlockAuth is to use against a password login.
+\end{itemize}
+
+% ======================================================================= 7 GITHUB
+\clearpage
+\section{GitHub Link}\label{sec:github}
+
+\begin{center}
+\fbox{\parbox{0.96\textwidth}{\centering\vspace{3pt}
+{\small\bfseries Repository link}\\[4pt]
+{\small\url{https://github.com/abhinand-bs/ai-augmented-decentralized-authentication-system}}\vspace{3pt}}}
+\end{center}
+
+The repository is \textbf{public} (checked on 2 Dec 2026). The older link in the project's README still works and opens the same
+repository:\\
+{\small\url{https://github.com/abhinandbs12/ai-augmented-decentralized-authentication-system}}
+
+\subsection*{What is in the repository}
+\begin{itemize}
+\item \texttt{backend/} \textendash{} the server code and its tests.
+\item \texttt{frontend/} \textendash{} the website code and its tests.
+\item \texttt{contracts/} \textendash{} the smart contract, its tests and the deployment scripts.
+\item \texttt{docs/} and the Markdown files in the main folder \textendash{} the README, setup and demo guides, test reports
+      and the screenshot folders.
+\item Docker files to start the whole system, and automatic tests that run on GitHub.
+\end{itemize}
+
+\subsection*{What is missing}
+The template says the repository should have the \textbf{PPT, project report, code and IEEE paper}. Only the code is there now.
+The \textbf{PPT, the project report and the IEEE paper are missing} and must be added. Some recent work on our computer (the
+measurement scripts and results, and the Sepolia deployment record) has also not been uploaded yet.
+
+% ======================================================================= 8 CONCLUSION
+\clearpage
+\section{Conclusion}\label{sec:conclusion}
+
+\subsection*{What we achieved}
+We built BlockAuth, a working sign-in system that does not use passwords. Users prove who they are by signing a one-time message
+with their MetaMask wallet. Each wallet's status is kept on the blockchain, so blocking and unblocking are public and cannot be
+changed quietly. Every sign-in is checked for risk, an extra code is asked for when needed, and dangerous sign-ins are refused.
+Administrators have a dashboard, can revoke wallets at once and have an emergency stop. All planned features work and are tested.
+
+\subsection*{How our project is useful}
+\begin{itemize}
+\item \textbf{For users:} no password to remember, reuse or lose to a data leak, plus warnings when someone signs in on a new
+      device.
+\item \textbf{For administrators:} a fast and trustworthy way to block a stolen account, a clear record of every sign-in and
+      attack, and extra protection for their own actions.
+\item \textbf{For organisations:} a sign-in system that stores no passwords and keeps a permanent record of account changes.
+\end{itemize}
+
+\subsection*{Limitations}
+\begin{itemize}
+\item It works only with MetaMask in a desktop browser.
+\item A lost wallet cannot be recovered; a new wallet means a new account.
+\item The AI model has been tested only on generated data.
+\end{itemize}
+
+\subsection*{Future improvements}
+\begin{itemize}
+\item Run a usability study with real users and compare BlockAuth with a password login.
+\item Train and test the AI model on real sign-ins.
+\item Finish the tests on the public Sepolia network and find the cause of the failed revocations.
+\item Support more wallets and mobile phones.
+\item Make sign-in faster by reducing the number of database requests.
+\end{itemize}
+
+% ======================================================================= 9 REFERENCES
+\clearpage
+\section{References}\label{sec:references}
+
+\note{\textbf{Citation format conflict in the template.} Slide 12 is titled ``References (IEEE Paper format)'' but its text says
+``Add APA Citation for all references''. The template does not say which one is required. This document uses the
+\textbf{IEEE} numbered style throughout, because the slide title and the required IEEE paper both point to it. The same
+references in APA 7th edition style are given on the next page, kept separate so the two styles are not mixed. Please confirm
+with the project coordinator which style is required.}
+
+\renewcommand{\refname}{\vspace{-2em}}
+{\small
+\begin{thebibliography}{99}
+\bibitem{das2014} A. Das, J. Bonneau, M. Caesar, N. Borisov, and X. Wang, ``The tangled web of password reuse,'' in \emph{Proc.
+  Network and Distributed System Security Symp. (NDSS)}, 2014, doi: 10.14722/ndss.2014.23357.
+\bibitem{bonneau2012} J. Bonneau, C. Herley, P. C. van Oorschot, and F. Stajano, ``The quest to replace passwords: A framework for
+  comparative evaluation of web authentication schemes,'' in \emph{Proc. 2012 IEEE Symp. Security and Privacy}, 2012, pp. 553--567,
+  doi: 10.1109/SP.2012.44.
+\bibitem{eip4361} W. Chang, G. Rocco, B. Millegan, N. Johnson, and O. Terbu, ``ERC-4361: Sign-In with Ethereum,'' Ethereum
+  Improvement Proposals, Oct. 2021. [Online]. Available: \url{https://eips.ethereum.org/EIPS/eip-4361}
+\bibitem{nist80063b} P. A. Grassi \emph{et al.}, ``Digital identity guidelines: Authentication and lifecycle management,''
+  Nat. Inst. Standards Technol., Gaithersburg, MD, USA, NIST Special Publication 800-63B, Jun. 2017,
+  doi: 10.6028/NIST.SP.800-63b.
+\bibitem{eip191} M. H. Swende and N. Johnson, ``ERC-191: Signed data standard,'' Ethereum Improvement Proposals, Jan. 2016.
+  [Online]. Available: \url{https://eips.ethereum.org/EIPS/eip-191}
+\bibitem{webauthn2} J. Hodges \emph{et al.}, Eds., ``Web Authentication: An API for accessing public key credentials \textendash{}
+  Level 2,'' W3C Recommendation, Apr. 8, 2021. [Online]. Available: \url{https://www.w3.org/TR/webauthn-2/}
+\bibitem{freeman2016} D. Freeman, S. Jain, M. D\"urmuth, B. Biggio, and G. Giacinto, ``Who are you? A statistical approach to
+  measuring user authenticity,'' in \emph{Proc. Network and Distributed System Security Symp. (NDSS)}, 2016,
+  doi: 10.14722/ndss.2016.23240.
+\bibitem{wiefling2019} S. Wiefling, L. Lo Iacono, and M. D\"urmuth, ``Is this really you? An empirical study on risk-based
+  authentication applied in the wild,'' in \emph{ICT Systems Security and Privacy Protection (IFIP SEC 2019)}, IFIP Advances in
+  Information and Communication Technology. Cham, Switzerland: Springer, 2019, pp. 134--148, doi: 10.1007/978-3-030-22312-0\_10.
+\bibitem{liu2008} F. T. Liu, K. M. Ting, and Z.-H. Zhou, ``Isolation forest,'' in \emph{Proc. 8th IEEE Int. Conf. Data Mining
+  (ICDM)}, 2008, pp. 413--422, doi: 10.1109/ICDM.2008.17.
+\bibitem{nakamoto2008} S. Nakamoto, ``Bitcoin: A peer-to-peer electronic cash system,'' 2008. [Online]. Available:
+  \url{https://bitcoin.org/bitcoin.pdf}
+\bibitem{wood2014} G. Wood, ``Ethereum: A secure decentralised generalised transaction ledger,'' Ethereum Yellow Paper.
+  [Online]. Available: \url{https://ethereum.github.io/yellowpaper/paper.pdf} (accessed Dec. 2, 2026).
+\bibitem{dunphy2018} P. Dunphy and F. A. P. Petitcolas, ``A first look at identity management schemes on the blockchain,''
+  \emph{IEEE Security \& Privacy}, vol. 16, no. 4, pp. 20--29, Jul. 2018, doi: 10.1109/MSP.2018.3111247.
+\bibitem{rouhani2019} S. Rouhani and R. Deters, ``Security, performance, and applications of smart contracts: A systematic
+  survey,'' \emph{IEEE Access}, vol. 7, pp. 50759--50779, 2019, doi: 10.1109/ACCESS.2019.2911031.
+\bibitem{springboot} VMware Tanzu, ``Spring Boot reference documentation.'' [Online]. Available:
+  \url{https://docs.spring.io/spring-boot/index.html} (accessed Dec. 2, 2026).
+\bibitem{web3j} Web3 Labs, ``Web3j documentation.'' [Online]. Available: \url{https://docs.web3j.io/} (accessed Dec. 2, 2026).
+\bibitem{solidity} Solidity Team, ``Solidity documentation, version 0.8.24.'' [Online]. Available:
+  \url{https://docs.soliditylang.org/en/v0.8.24/} (accessed Dec. 2, 2026).
+\bibitem{hardhat} Nomic Foundation, ``Hardhat documentation.'' [Online]. Available: \url{https://hardhat.org/docs}
+  (accessed Dec. 2, 2026).
+\bibitem{react} Meta Open Source, ``React documentation.'' [Online]. Available: \url{https://react.dev/} (accessed Dec. 2, 2026).
+\bibitem{eip55} V. Buterin and A. Van de Sande, ``ERC-55: Mixed-case checksum address encoding,'' Ethereum Improvement
+  Proposals, Jan. 2016. [Online]. Available: \url{https://eips.ethereum.org/EIPS/eip-55}
+\bibitem{eip1559} V. Buterin, E. Conner, R. Dudley, M. Slipper, I. Norden, and A. Bakhta, ``EIP-1559: Fee market change for
+  ETH 1.0 chain,'' Ethereum Improvement Proposals, Apr. 2019. [Online]. Available: \url{https://eips.ethereum.org/EIPS/eip-1559}
+\bibitem{rfc6238} D. M'Raihi, S. Machani, M. Pei, and J. Rydell, ``TOTP: Time-based one-time password algorithm,'' IETF,
+  RFC 6238, May 2011, doi: 10.17487/RFC6238.
+\end{thebibliography}}
+
+\clearpage
+\subsection*{The same references in APA 7th edition style (for reference only)}
+{\small
+\begin{enumerate}[label={}, leftmargin=1.2em, itemindent=-1.2em, itemsep=4pt]
+\item Bonneau, J., Herley, C., van Oorschot, P. C., \& Stajano, F. (2012). The quest to replace passwords: A framework for
+  comparative evaluation of web authentication schemes. In \emph{2012 IEEE Symposium on Security and Privacy} (pp. 553--567).
+  IEEE. \url{https://doi.org/10.1109/SP.2012.44}
+\item Buterin, V., Conner, E., Dudley, R., Slipper, M., Norden, I., \& Bakhta, A. (2019). \emph{EIP-1559: Fee market change for
+  ETH 1.0 chain}. Ethereum Improvement Proposals. \url{https://eips.ethereum.org/EIPS/eip-1559}
+\item Buterin, V., \& Van de Sande, A. (2016). \emph{ERC-55: Mixed-case checksum address encoding}. Ethereum Improvement
+  Proposals. \url{https://eips.ethereum.org/EIPS/eip-55}
+\item Chang, W., Rocco, G., Millegan, B., Johnson, N., \& Terbu, O. (2021). \emph{ERC-4361: Sign-In with Ethereum}. Ethereum
+  Improvement Proposals. \url{https://eips.ethereum.org/EIPS/eip-4361}
+\item Das, A., Bonneau, J., Caesar, M., Borisov, N., \& Wang, X. (2014). The tangled web of password reuse. In \emph{Proceedings
+  2014 Network and Distributed System Security Symposium}. Internet Society. \url{https://doi.org/10.14722/ndss.2014.23357}
+\item Dunphy, P., \& Petitcolas, F. A. P. (2018). A first look at identity management schemes on the blockchain. \emph{IEEE
+  Security \& Privacy, 16}(4), 20--29. \url{https://doi.org/10.1109/MSP.2018.3111247}
+\item Freeman, D., Jain, S., D\"urmuth, M., Biggio, B., \& Giacinto, G. (2016). Who are you? A statistical approach to measuring
+  user authenticity. In \emph{Proceedings 2016 Network and Distributed System Security Symposium}. Internet Society.
+  \url{https://doi.org/10.14722/ndss.2016.23240}
+\item Grassi, P. A., Fenton, J. L., Newton, E. M., Perlner, R. A., Regenscheid, A. R., Burr, W. E., Richer, J. P., Lefkovitz, N. B.,
+  Danker, J. M., Choong, Y.-Y., Greene, K. K., \& Theofanos, M. F. (2017). \emph{Digital identity guidelines: Authentication and
+  lifecycle management} (NIST Special Publication 800-63B). National Institute of Standards and Technology.
+  \url{https://doi.org/10.6028/NIST.SP.800-63b}
+\item Hodges, J., et al. (Eds.). (2021, April 8). \emph{Web Authentication: An API for accessing public key credentials \textendash{}
+  Level 2} (W3C Recommendation). \url{https://www.w3.org/TR/webauthn-2/}
+\item Liu, F. T., Ting, K. M., \& Zhou, Z.-H. (2008). Isolation forest. In \emph{2008 Eighth IEEE International Conference on
+  Data Mining} (pp. 413--422). IEEE. \url{https://doi.org/10.1109/ICDM.2008.17}
+\item M'Raihi, D., Machani, S., Pei, M., \& Rydell, J. (2011). \emph{TOTP: Time-based one-time password algorithm} (RFC 6238).
+  RFC Editor. \url{https://doi.org/10.17487/RFC6238}
+\item Meta Open Source. (n.d.). \emph{React documentation}. Retrieved December 2, 2026, from \url{https://react.dev/}
+\item Nakamoto, S. (2008). \emph{Bitcoin: A peer-to-peer electronic cash system}. \url{https://bitcoin.org/bitcoin.pdf}
+\item Nomic Foundation. (n.d.). \emph{Hardhat documentation}. Retrieved December 2, 2026, from \url{https://hardhat.org/docs}
+\item Rouhani, S., \& Deters, R. (2019). Security, performance, and applications of smart contracts: A systematic survey.
+  \emph{IEEE Access, 7}, 50759--50779. \url{https://doi.org/10.1109/ACCESS.2019.2911031}
+\item Solidity Team. (n.d.). \emph{Solidity documentation} (Version 0.8.24). Retrieved December 2, 2026, from
+  \url{https://docs.soliditylang.org/en/v0.8.24/}
+\item Swende, M. H., \& Johnson, N. (2016). \emph{ERC-191: Signed data standard}. Ethereum Improvement Proposals.
+  \url{https://eips.ethereum.org/EIPS/eip-191}
+\item VMware Tanzu. (n.d.). \emph{Spring Boot reference documentation}. Retrieved December 2, 2026, from
+  \url{https://docs.spring.io/spring-boot/index.html}
+\item Web3 Labs. (n.d.). \emph{Web3j documentation}. Retrieved December 2, 2026, from \url{https://docs.web3j.io/}
+\item Wiefling, S., Lo Iacono, L., \& D\"urmuth, M. (2019). Is this really you? An empirical study on risk-based authentication
+  applied in the wild. In \emph{ICT Systems Security and Privacy Protection} (pp. 134--148). Springer.
+  \url{https://doi.org/10.1007/978-3-030-22312-0\_10}
+\item Wood, G. (n.d.). \emph{Ethereum: A secure decentralised generalised transaction ledger} (Ethereum Yellow Paper). Retrieved
+  December 2, 2026, from \url{https://ethereum.github.io/yellowpaper/paper.pdf}
+\end{enumerate}}
+
+% ======================================================================= THANK YOU
+\clearpage
+\thispagestyle{empty}
+\label{sec:thanks}
+\vspace*{\fill}
+\begin{center}
+{\fontsize{54}{60}\selectfont\bfseries Thank You}\\[18pt]
+\rule{0.5\textwidth}{1pt}\\[14pt]
+{\Large AI-Augmented Decentralized Authentication System (BlockAuth)}\\[8pt]
+{\large Karthik R Nair \quad\textbullet\quad Sunny Singh \quad\textbullet\quad Abhinand Baiju Smitha}\\[8pt]
+{\normalsize School of Computer Science and Engineering, Presidency University}\\[4pt]
+{\normalsize Mini Project (CSE7102) \textendash{} Review-4 Final Viva, 03-12-2026}
+\end{center}
+\vspace*{\fill}
+
+\end{document}

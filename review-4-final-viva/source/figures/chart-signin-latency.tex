@@ -1,0 +1,27 @@
+\documentclass[border=6pt]{standalone}
+\input{chart-preamble}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=15cm, height=7.2cm,
+  ybar=1.5pt, bar width=12pt,
+  ymode=log, log origin=infty, ymin=1, ymax=10000,
+  log basis y=10, log ticks with fixed point, yticklabel style={/pgf/number format/1000 sep={{,}}},
+  ylabel={time in ms (log scale)},
+  symbolic x coords={A,B,C},
+  xtick=data,
+  xticklabels={{Local chain + Neon cloud DB}, {Local chain + local PostgreSQL}, {Sepolia testnet + Neon cloud DB}},
+  xticklabel style={align=center, text width=4.4cm},
+  enlarge x limits=0.22,
+  nodes near coords, nodes near coords style={font=\scriptsize\sansmath, rotate=90, anchor=west},
+  point meta=rawy,
+  legend columns=3, legend style={at={(0.5,1.03)}, anchor=south},
+]
+\addplot[fill=black!85, draw=black] coordinates {(A,1697) (B,52) (C,1844)};
+\addplot[fill=black!40, draw=black] coordinates {(A,2715) (B,76) (C,2151)};
+\addplot[fill=white, draw=black, line width=0.8pt] coordinates {(A,12.0) (B,3.1) (C,66.1)};
+\legend{sign-in median, sign-in 95th percentile, blockchain read median}
+\end{axis}
+\chartcaption{Sign-in Time by Setup}{50 sign-ins of a returning user in each setup (measured 24--25 Nov 2026).\\The blockchain read is a small part of the total; the setup with a local database is about 30 times faster.}
+\end{tikzpicture}
+\end{document}

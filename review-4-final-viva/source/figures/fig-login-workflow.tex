@@ -1,0 +1,45 @@
+\documentclass[border=10pt]{standalone}
+\input{diag-preamble}
+\begin{document}
+\begin{tikzpicture}[node distance=0.6cm]
+\tikzset{stepbox/.style={comp=6.2cm, minimum height=0.95cm},
+         no/.style={comp=3.6cm, fill=black!25, font=\small\bfseries},
+         ans/.style={font=\footnotesize\bfseries, fill=white, inner sep=1.5pt}}
+
+\node[terminal] (start) at (0,0) {User clicks Sign in};
+\node[stepbox, below=of start] (s1) {Web app connects to the MetaMask wallet};
+\node[stepbox, below=of s1] (s2) {Backend creates a one-time challenge\\(valid for 2 minutes)};
+\node[stepbox, below=of s2] (s3) {User signs the challenge in MetaMask};
+\node[question=3.6cm, below=of s3] (q1) {Security checks\\pass?};
+\node[stepbox, below=of q1] (s4) {Backend calculates the trust score\\(100 minus risk penalties)};
+\node[question=2.4cm, below=of s4] (q2) {Score 90\\or more?};
+\node[question=2.6cm, below=of q2] (q3) {Second step\\turned on?};
+\node[question=2.4cm, below=of q3] (q4) {Score 50\\or more?};
+\node[terminal, minimum width=6.2cm, below=0.8cm of q4] (ok) {User is signed in};
+
+\node[no] (r1) at (6.0,0 |- q1) {Sign-in refused};
+\node[comp=3.6cm] (totp) at (6.0,0 |- q3) {Enter TOTP or\\backup code};
+\node[no] (r2) at (6.0,0 |- q4) {Sign-in refused};
+
+\node[font=\footnotesize, align=left, text width=4.6cm, anchor=east] at ([xshift=-0.5cm]q1.west)
+  {Checks: the challenge is unused and not expired, the signature matches the wallet, the wallet is active on the blockchain, sign-ins are not paused.};
+
+\draw[arrow] (start) -- (s1);
+\draw[arrow] (s1) -- (s2);
+\draw[arrow] (s2) -- (s3);
+\draw[arrow] (s3) -- (q1);
+\draw[arrow] (q1) -- node[ans, right] {yes} (s4);
+\draw[arrow] (s4) -- (q2);
+\draw[arrow] (q2) -- node[ans, right] {no} (q3);
+\draw[arrow] (q3) -- node[ans, right] {no} (q4);
+\draw[arrow] (q4) -- node[ans, right] {yes} (ok);
+
+\draw[arrow] (q1) -- node[ans, above] {no} (r1);
+\draw[arrow] (q3) -- node[ans, above] {yes} (totp);
+\draw[arrow] (q4) -- node[ans, above] {no} (r2);
+\draw[arrow] (q2.west) -- node[ans, above] {yes} ++(-2.2,0) |- (ok.west);
+\draw[arrow] (totp.east) -- ++(0.5,0) |- node[ans, pos=0.75, above] {code correct} (ok.east);
+
+\diagcaption{Sign-in Workflow Diagram}{How one sign-in moves from the wallet signature, through the security checks and the trust score,\\to a signed-in session or a refusal.}
+\end{tikzpicture}
+\end{document}

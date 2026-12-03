@@ -1,0 +1,22 @@
+\documentclass[border=10pt]{standalone}
+\input{diag-preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{state/.style={draw=black, line width=1pt, rounded corners=8pt, fill=black!10, align=center,
+                       font=\small\bfseries, text width=3.2cm, minimum height=1.2cm},
+         ans/.style={font=\footnotesize, fill=white, inner sep=2pt, align=center}}
+
+\node[state, fill=white] (none)    at (0,0)    {Not Registered};
+\node[state]             (active)  at (6.5,0)  {Active\\{\normalfont\footnotesize can sign in}};
+\node[state]             (revoked) at (13,0)   {Revoked\\{\normalfont\footnotesize cannot sign in}};
+\node[state, dashed]     (wait)    at (13,-3.6) {Waiting for\\Reactivation};
+
+\draw[arrow] (none) -- node[ans, above=4pt] {register} (active);
+\draw[arrow] (active) -- node[ans, above=4pt] {revoke\\(immediate)} (revoked);
+\draw[arrow] ([xshift=-6mm]revoked.south) -- node[ans, left=3pt] {request\\reactivation} ([xshift=-6mm]wait.north);
+\draw[arrow] ([xshift=6mm]wait.north) -- node[ans, right=3pt] {cancel} ([xshift=6mm]revoked.south);
+\draw[arrow] (wait.west) -| node[ans, pos=0.25, above=3pt] {reactivate after the waiting period} (active.south);
+
+\diagcaption{Wallet Status Diagram (WalletRegistry Smart Contract)}{The states a wallet can have on the blockchain. A wallet registers only once and revoking takes effect\\at once; giving access back always waits a fixed period, during which it can be cancelled.}
+\end{tikzpicture}
+\end{document}

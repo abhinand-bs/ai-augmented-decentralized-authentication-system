@@ -1,0 +1,47 @@
+\documentclass[border=10pt]{standalone}
+\input{diag-preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{proc/.style={comp=4.2cm, rounded corners=9pt, minimum height=1.05cm, font=\small\bfseries},
+         ent/.style={dark=3.0cm, line width=1.1pt, font=\small\bfseries},
+         ans/.style={font=\footnotesize, fill=white, inner sep=1.5pt, align=center}}
+
+% processes inside the backend
+\node[proc] (p1) at (7,0)    {1. Registration};
+\node[proc] (p2) at (7,-1.9) {2. Sign-in and Risk Check};
+\node[proc] (p3) at (7,-3.8) {3. Session Management};
+\node[proc] (p4) at (7,-5.7) {4. Administration};
+\node[proc] (p5) at (7,-7.6) {5. Audit Logging};
+\begin{scope}[on background layer]
+  \node[group, fit=(p1)(p5), inner xsep=10pt, inner ysep=10pt] (be) {};
+\end{scope}
+\node[grouptitle] at (be.north west) {BlockAuth Backend};
+\draw[arrow] (p2) -- node[ans, right=3pt] {approved sign-in} (p3);
+
+% external entities
+\node[ent, minimum height=5.0cm] (user)  at (-0.6,-1.9) {User\\{\normalfont\footnotesize with MetaMask}};
+\node[ent, minimum height=2.95cm] (admin) at (-0.6,-6.65) {Administrator};
+
+\draw[arrow] (user.east |- p1) -- node[ans, above] {signed challenge} (p1.west);
+\draw[arrow] (user.east |- p2) -- node[ans, above] {signed challenge,} node[ans, below] {TOTP code} (p2.west);
+\draw[arrow] (p3.west) -- node[ans, above] {session, alerts} (user.east |- p3);
+\draw[arrow] (admin.east |- p4) -- node[ans, above] {signed admin action} (p4.west);
+\draw[arrow] (p5.west) -- node[ans, above] {event reports} (admin.east |- p5);
+
+% blockchain
+\node[dark=3.0cm, minimum height=5.95cm, line width=1.1pt] (chain) at (15.2,-2.85) {\textbf{WalletRegistry}\\Ethereum smart\\contract};
+\draw[arrow]  (p1.east) -- node[ans, above] {register wallet} (p1.east -| chain.west);
+\draw[arrow]  (p2.east -| chain.west) -- node[ans, above] {wallet status} (p2.east);
+\draw[arrow]  (p3.east -| chain.west) -- node[ans, above] {status check} (p3.east);
+\draw[arrow]  (p4.east) -- node[ans, above] {revoke, reactivate, pause} (p4.east -| chain.west);
+
+% database
+\node[dark=4.2cm, minimum height=1.1cm, line width=1.1pt] (db) at (7,-10.3) {\textbf{PostgreSQL Database}};
+\draw[twoway] (be.south) -- node[ans, right=3pt] {all processes read and write records} (db.north);
+
+\node[font=\footnotesize\itshape, align=left, text width=5.2cm, anchor=west] at ([xshift=0.6cm]p5.east)
+  {Processes 1--4 send every success and every refusal to Audit Logging.};
+
+\diagcaption{Data Flow Diagram (Level 1)}{The data each part of the backend receives, the records it keeps in PostgreSQL,\\and the wallet status it writes to or reads from the blockchain.}
+\end{tikzpicture}
+\end{document}

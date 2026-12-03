@@ -1,0 +1,50 @@
+\documentclass[border=10pt]{standalone}
+\input{diag-preamble}
+\begin{document}
+\begin{tikzpicture}
+% column centres shared by every row, so boxes and arrows line up
+\def\ca{1.7} \def\cb{6.3} \def\cc{10.9} \def\cd{15.5}
+
+% ---- users and browser
+\node[dark=3.2cm] (user) at (\ca,0) {\textbf{User or}\\\textbf{Administrator}};
+\node[comp=2.9cm] (web) at (\cb,0) {\textbf{Web App}\\React};
+\node[comp=2.9cm] (wallet) at (\cc,0) {\textbf{MetaMask}\\\textbf{Wallet}};
+\node[comp=3.4cm] (script) at (\cd,0) {\textbf{Script Client}\\read-only API key};
+\draw[arrow]  (user) -- (web);
+\draw[twoway] (web) -- node[label, above=4pt] {sign\\message} (wallet);
+
+% ---- backend
+\node[dark=17.2cm, minimum height=0.8cm] (filters) at (8.6,-2.75)
+  {\textbf{Security Filters}: size limit, rate limit, origin check, CSRF check, API key check, session check};
+\node[comp=3.4cm, minimum height=1.1cm] (auth)   at (\ca,-4.35) {\textbf{Authentication}};
+\node[comp=3.4cm, minimum height=1.1cm] (risk)   at (\cb,-4.35) {\textbf{Risk Scoring}\\{\footnotesize rules + anomaly model}};
+\node[comp=3.4cm, minimum height=1.1cm] (totp)   at (\cc,-4.35) {\textbf{Second Step}\\{\footnotesize TOTP codes}};
+\node[comp=3.4cm, minimum height=1.1cm] (sess)   at (\cd,-4.35) {\textbf{Session Manager}};
+\node[comp=3.4cm, minimum height=1.1cm] (admin)  at (\ca,-5.85) {\textbf{Admin Controls}};
+\node[comp=3.4cm, minimum height=1.1cm] (audit)  at (\cb,-5.85) {\textbf{Audit Log}};
+\node[comp=3.4cm, minimum height=1.1cm] (mail)   at (\cc,-5.85) {\textbf{Email Alerts}};
+\node[comp=3.4cm, minimum height=1.1cm] (chainc) at (\cd,-5.85) {\textbf{Blockchain Client}\\{\footnotesize Web3j}};
+\begin{scope}[on background layer]
+  \node[group, fit=(filters)(auth)(sess)(admin)(chainc)] (backend) {};
+\end{scope}
+\node[grouptitle] at (backend.north west) {Backend Server (Spring Boot, Java 21)};
+
+\draw[arrow] (web) -- node[label, right=3pt] {REST API (JSON)} (web |- backend.north);
+\draw[arrow] (script) -- node[label, right=3pt] {REST API} (script |- backend.north);
+
+% ---- data and blockchain
+\node[dark=3.4cm, minimum height=1.2cm] (db) at (\ca,-8.4) {\textbf{PostgreSQL}\\\textbf{Database}};
+\node[optional=3.4cm, minimum height=1.2cm] (redis) at (\cb,-8.4) {\textbf{Redis}\\{\footnotesize optional}};
+\node[optional=3.4cm, minimum height=1.2cm] (smtp) at (\cc,-8.4) {\textbf{Mail Server}\\{\footnotesize optional}};
+\node[dark=3.4cm, minimum height=1.2cm] (eth) at (\cd,-8.4) {\textbf{Ethereum}\\WalletRegistry contract};
+\node[optional=3.4cm] (guard) at (\cd,-10.5) {\textbf{Guardian Key}\\{\footnotesize kept offline}};
+
+\draw[twoway] (backend.south -| db) -- node[label, right=3pt] {SQL} (db);
+\draw[twoway, dashed] (backend.south -| redis) -- node[label, right=3pt] {shared state} (redis);
+\draw[arrow, dashed] (mail) -- (mail |- backend.south) -- node[label, right=3pt] {email} (smtp);
+\draw[twoway] (chainc) -- (chainc |- backend.south) -- node[label, right=3pt] {JSON-RPC} (eth);
+\draw[arrow] (guard) -- node[label, right=3pt] {emergency actions} (eth);
+
+\diagcaption{System Architecture Diagram}{The web app talks to the Spring Boot backend. The backend keeps its records in PostgreSQL\\and reads and writes each wallet's status in the WalletRegistry smart contract on Ethereum.}
+\end{tikzpicture}
+\end{document}

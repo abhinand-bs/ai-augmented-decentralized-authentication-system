@@ -1,0 +1,23 @@
+\documentclass[border=6pt]{standalone}
+\input{chart-preamble}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm, height=6.6cm,
+  ybar=8pt, bar width=24pt,
+  ymin=0, ymax=150000,
+  ylabel={gas used per transaction (median)},
+  scaled y ticks=false, yticklabel style={/pgf/number format/fixed, /pgf/number format/1000 sep={{,}}},
+  symbolic x coords={reg,rev},
+  xtick=data, xticklabels={{registerWallet}, {revokeWallet}},
+  enlarge x limits=0.45,
+  nodes near coords, nodes near coords style={font=\scriptsize\sansmath, /pgf/number format/fixed, /pgf/number format/1000 sep={{,}}},
+  legend style={at={(0.5,1.03)}, anchor=south}, legend columns=2,
+]
+\addplot[fill=black!25, draw=black] coordinates {(reg,50496) (rev,33094)};
+\addplot[fill=black!80, draw=black] coordinates {(reg,132516) (rev,34294)};
+\legend{{Local Hardhat chain}, {Sepolia testnet}}
+\end{axis}
+\chartcaption{Gas Used per Blockchain Transaction}{Median gas from the transaction receipts of the same contract code. Local chain: 113 registrations,\\12 revocations. Sepolia: 117 registrations, 1 revocation (the other 11 did not run; see the results table).}
+\end{tikzpicture}
+\end{document}

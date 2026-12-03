@@ -1,0 +1,21 @@
+% Shared chart settings: black, white and grey only. Every number in the charts comes from bench/raw_*.json
+% or from the test output named in the report.
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18,
+  every axis/.append style={font=\footnotesize\sansmath, axis line style={black, line width=0.6pt},
+    tick style={black}, major grid style={black!15}, legend style={draw=black, font=\footnotesize\sansmath, fill=white},
+    ymajorgrids, legend cell align=left,
+    every node near coord/.append style={font=\scriptsize\sansmath},
+    /pgf/number format/1000 sep={{,}},
+    /pgf/number format/assume math mode=true},
+}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+% \chartcaption{Title}{Text with explicit line breaks}  -- placed directly below the chart
+\newcommand{\chartcaption}[2]{%
+  \node[anchor=north, align=center, text width=16.5cm, inner sep=0pt]
+    at ([yshift=-0.45cm]current bounding box.south)
+    {{\normalsize\bfseries #1}\\[3pt]{\small #2}};}

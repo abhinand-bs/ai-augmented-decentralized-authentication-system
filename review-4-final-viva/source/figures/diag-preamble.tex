@@ -1,0 +1,32 @@
+% Shared settings for every diagram (black, white and grey only).
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,shapes.geometric,shapes.misc,backgrounds}
+\tikzset{
+  >={Stealth[length=2.6mm,width=2mm]},
+  comp/.style={draw=black, line width=0.8pt, fill=white, align=center, font=\small,
+               text width=#1, minimum height=1.0cm, inner sep=4pt},
+  comp/.default=3.2cm,
+  dark/.style={comp=#1, fill=black!12},
+  dark/.default=3.2cm,
+  optional/.style={comp=#1, dashed},
+  optional/.default=3.2cm,
+  group/.style={draw=black, line width=1pt, fill=black!3, rounded corners=3pt, inner sep=8pt},
+  grouptitle/.style={font=\small\bfseries, anchor=south west, inner sep=2pt},
+  label/.style={font=\footnotesize, align=center, fill=white, inner sep=2pt},
+  arrow/.style={->, line width=0.9pt},
+  twoway/.style={<->, line width=0.9pt},
+  question/.style={diamond, draw=black, line width=0.8pt, fill=black!12, aspect=2.6, align=center,
+                   font=\small, inner sep=1pt, text width=#1},
+  question/.default=3.2cm,
+  terminal/.style={rounded rectangle, draw=black, line width=0.9pt, fill=black!20, align=center,
+                   font=\small\bfseries, inner sep=5pt, minimum height=0.9cm},
+}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+% \diagcaption{Title}{One short sentence.}  -- placed directly below the drawing
+\newcommand{\diagcaption}[2]{%
+  \node[anchor=north, align=center, text width=15cm, inner sep=0pt]
+    at ([yshift=-0.55cm]current bounding box.south)
+    {{\normalsize\bfseries #1}\\[3pt]{\small #2}};}

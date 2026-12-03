@@ -1,0 +1,22 @@
+\documentclass[border=6pt]{standalone}
+\input{chart-preamble}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=15cm, height=7.4cm,
+  ymode=log, ymin=40, ymax=60000, log ticks with fixed point, yticklabel style={/pgf/number format/1000 sep={{,}}},
+  xlabel={concurrent simulated users (each runs 3 rounds)},
+  ylabel={median sign-in time in ms (log scale)},
+  xtick={1,5,10,25,50,75,100},
+  xmin=0, xmax=104,
+  legend pos=south east,
+  mark options={solid, fill=white},
+]
+\addplot[black, line width=0.9pt, mark=*] coordinates {(1,1697) (5,1987) (10,3263) (25,9070) (50,18464) (75,26705) (100,35122)};
+\addplot[black, line width=0.9pt, dashed, mark=square*] coordinates {(1,2063) (5,2006) (10,2692) (25,5326) (50,9842) (75,14476) (100,17749)};
+\addplot[black!55, line width=0.9pt, mark=triangle*] coordinates {(1,85) (5,104) (10,164) (25,312) (50,522) (75,671) (100,788)};
+\legend{Local chain + Neon cloud DB, Sepolia testnet + Neon cloud DB, Local chain + local PostgreSQL}
+\end{axis}
+\chartcaption{Sign-in Time Under Load}{Median time of a full sign-in as more users sign in at the same time (1 to 100 users, 3 rounds each).}
+\end{tikzpicture}
+\end{document}
