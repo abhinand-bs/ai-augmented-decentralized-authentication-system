@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: SUS scores match the hand calculations
+ok 1 - SUS scores match the hand calculations
+  ---
+  duration_ms: 1.1561
+  type: 'test'
+  ...
+# Subtest: SUS rejects incomplete or out-of-range answers
+ok 2 - SUS rejects incomplete or out-of-range answers
+  ---
+  duration_ms: 0.4729
+  type: 'test'
+  ...
+# Subtest: Wilcoxon signed-rank matches the hand calculations
+ok 3 - Wilcoxon signed-rank matches the hand calculations
+  ---
+  duration_ms: 0.5314
+  type: 'test'
+  ...
+# Subtest: describe: mean, median, SD and t-based 95 % CI
+ok 4 - describe: mean, median, SD and t-based 95 % CI
+  ---
+  duration_ms: 0.5078
+  type: 'test'
+  ...
+# Subtest: row validation catches bad values and names
+ok 5 - row validation catches bad values and names
+  ---
+  duration_ms: 2.4058
+  type: 'test'
+  ...
+# Subtest: fewer than 10 valid participants gives a status and no score
+ok 6 - fewer than 10 valid participants gives a status and no score
+  ---
+  duration_ms: 1.3401
+  type: 'test'
+  ...
+# Subtest: duplicate participant IDs are refused
+ok 7 - duplicate participant IDs are refused
+  ---
+  duration_ms: 0.3877
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 549.3777

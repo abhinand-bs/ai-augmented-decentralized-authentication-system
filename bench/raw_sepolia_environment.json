@@ -1,0 +1,23 @@
+{
+  "measuredAt": "2026-11-24T18:07:24.748Z",
+  "commit": "4d5f4ae2697c237c8ada9da4875d73e90e3d537a",
+  "workingTreeChanges": 13,
+  "os": "Windows_NT 10.0.26300 x64",
+  "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     ",
+  "logicalCpus": 16,
+  "memoryGb": 15,
+  "node": "v24.16.0",
+  "java": "openjdk version \"21.0.11\" 2026-04-21 LTS",
+  "backend": "http://127.0.0.1:18080 (jar, profile prod, forwarded headers from trusted 127.0.0.1, in-memory sessions and limits, DB pool default 5)",
+  "chain": {
+    "network": "Ethereum Sepolia (public testnet)",
+    "chainId": 11155111,
+    "rpc": "Alchemy eth-sepolia.g.alchemy.com via timing proxy :8547",
+    "contract": "0xce1D819DE147d4a1b9D7181023Bbf909184A7Eca"
+  },
+  "database": {
+    "kind": "Neon PostgreSQL, `test` branch",
+    "region": "ap-southeast-1"
+  },
+  "loadGenerator": "same machine as backend, chain node and proxy (Node fetch, one process)"
+}

@@ -1,0 +1,91 @@
+{
+  "checkedAt": "2026-11-24T16:59:00.992Z",
+  "checks": [
+    {
+      "name": "SEPOLIA_RPC_URL set",
+      "ok": true,
+      "detail": "host eth-sepolia.g.alchemy.com"
+    },
+    {
+      "name": "endpoint is Alchemy Ethereum Sepolia",
+      "ok": true,
+      "detail": "host eth-sepolia.g.alchemy.com"
+    },
+    {
+      "name": "DEPLOYER_PRIVATE_KEY format",
+      "ok": true,
+      "detail": "32-byte hex"
+    },
+    {
+      "name": "operator is not a public Hardhat test key",
+      "ok": true,
+      "detail": "0xb58d961e6100313d0164c9C1148CbA8d07B0Bf22"
+    },
+    {
+      "name": "GUARDIAN_ADDRESS format",
+      "ok": true,
+      "detail": "0x6a5962fD37C077017ea07Ed8d3508E9566ce7e95"
+    },
+    {
+      "name": "guardian differs from operator",
+      "ok": true,
+      "detail": "the contract requires two different keys"
+    },
+    {
+      "name": "ETHERSCAN_API_KEY (optional)",
+      "ok": true,
+      "detail": "set"
+    },
+    {
+      "name": "eth_chainId",
+      "ok": true,
+      "detail": "0xaa36a7 = 11155111 (457 ms)"
+    },
+    {
+      "name": "eth_blockNumber + eth_getBlockByNumber",
+      "ok": true,
+      "detail": "block 12203893, 2 s old, base fee 0.000000017 gwei (200 / 53 ms)"
+    },
+    {
+      "name": "latest block is recent",
+      "ok": true,
+      "detail": "2 s"
+    },
+    {
+      "name": "operator balance > 0",
+      "ok": true,
+      "detail": "0.05 SepoliaETH, nonce 0"
+    },
+    {
+      "name": "guardian account type",
+      "ok": true,
+      "detail": "externally owned account (no code)"
+    },
+    {
+      "name": "RPC round trip (5 x eth_blockNumber)",
+      "ok": true,
+      "detail": "59, 46, 55, 54, 56 ms"
+    }
+  ],
+  "endpointHost": "eth-sepolia.g.alchemy.com",
+  "operator": "0xb58d961e6100313d0164c9C1148CbA8d07B0Bf22",
+  "guardian": "0x6a5962fD37C077017ea07Ed8d3508E9566ce7e95",
+  "etherscanKeySet": true,
+  "chainId": 11155111,
+  "block": {
+    "number": 12203893,
+    "hash": "0x135768e6a015742a2456056b0428ea7d5d2bd1ae6a596eff94edbd5b9e0f2c38",
+    "timestamp": "2026-11-24T16:59:00.000Z",
+    "baseFeeWei": "17"
+  },
+  "operatorBalanceWei": "50000000000000000",
+  "operatorNonce": 0,
+  "rpcRoundTripMs": [
+    59.14509999999996,
+    45.88319999999999,
+    55.1893,
+    53.56060000000002,
+    55.70530000000008
+  ],
+  "allOk": true
+}

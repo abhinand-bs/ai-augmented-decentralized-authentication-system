@@ -1,0 +1,23 @@
+{
+  "measuredAt": "2026-11-24T15:46:07.986Z",
+  "commit": "4d5f4ae2697c237c8ada9da4875d73e90e3d537a",
+  "workingTreeChanges": 2,
+  "os": "Windows_NT 10.0.26300 x64",
+  "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     ",
+  "logicalCpus": 16,
+  "memoryGb": 15,
+  "node": "v24.16.0",
+  "java": "openjdk version \"21.0.11\" 2026-04-21 LTS",
+  "backend": "http://127.0.0.1:18080 (jar, profile prod, forwarded headers from trusted 127.0.0.1, in-memory sessions and limits, DB pool default 5)",
+  "chain": {
+    "network": "LOCAL Hardhat node (not a public testnet)",
+    "chainId": 31337,
+    "rpc": "http://127.0.0.1:8545 via timing proxy :8547",
+    "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+  },
+  "database": {
+    "kind": "local PostgreSQL 16 (Docker, same machine)",
+    "region": "localhost"
+  },
+  "loadGenerator": "same machine as backend, chain node and proxy (Node fetch, one process)"
+}

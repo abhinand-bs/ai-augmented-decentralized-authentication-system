@@ -1,0 +1,134 @@
+{
+  "network": {
+    "network": "Ethereum Sepolia (public testnet)",
+    "chainId": 11155111,
+    "rpc": "Alchemy eth-sepolia.g.alchemy.com via timing proxy :8547",
+    "contract": "0xce1D819DE147d4a1b9D7181023Bbf909184A7Eca"
+  },
+  "count": 12,
+  "confirmed": 1,
+  "fullyVerified": 1,
+  "records": [
+    {
+      "i": 0,
+      "wallet": "0x4a0d6A92298B2c8320b95Ea31d9E3C84fa9ff486",
+      "sessionBefore": 200,
+      "apiMs": 15989.406600000337,
+      "hash": "0x74d68bacdef2c804880e80785660736dbdf09d365f7294e6460e5931c5aaf6f5",
+      "status": "success",
+      "blockNumber": 12204507,
+      "from": "0xb58d961e6100313d0164c9c1148cba8d07b0bf22",
+      "to": "0xce1d819de147d4a1b9d7181023bbf909184a7eca",
+      "type": 2,
+      "gasLimit": "42447",
+      "gasUsed": "34294",
+      "effectiveGasPriceWei": "100000017",
+      "costWei": "3429400582998",
+      "chainAfter": {
+        "registered": true,
+        "active": false
+      },
+      "databaseStatusAfter": "REVOKED",
+      "oldSessionAfter": 401,
+      "newSignInAfter": "verify: HTTP 403 WALLET_REVOKED",
+      "ok": true
+    },
+    {
+      "i": 1,
+      "wallet": "0x82b6d2fc016BB0Eb15b0FD0B51A5644690d1c407",
+      "sessionBefore": 200,
+      "ok": false,
+      "error": "step-up: HTTP 401 SESSION_REVOKED"
+    },
+    {
+      "i": 2,
+      "wallet": "0x280389B3671Bf96D567B4cA6f6598B130FC98E9d",
+      "sessionBefore": 200,
+      "ok": false,
+      "error": "step-up: HTTP 401 UNAUTHENTICATED"
+    },
+    {
+      "i": 3,
+      "wallet": "0x12808262dcB2e0ecfAaAD5E3eBaEfc1b94B6b680",
+      "sessionBefore": 200,
+      "ok": false,
+      "error": "step-up: HTTP 401 UNAUTHENTICATED"
+    },
+    {
+      "i": 4,
+      "wallet": "0x562882dB08Aa5f4772E9D7873C62f1C640C42a0e",
+      "sessionBefore": 200,
+      "ok": false,
+      "error": "step-up: HTTP 401 UNAUTHENTICATED"
+    },
+    {
+      "i": 5,
+      "wallet": "0x616266b58F2b56b8576ACF8f78D405397aAfcbF8",
+      "sessionBefore": 200,
+      "ok": false,
+      "error": "step-up: HTTP 401 UNAUTHENTICATED"
+    },
+    {
+      "i": 6,
+      "wallet": "0x6fd1C8Df4F2B68cD079A5F2d260100e744eEe011",
+      "sessionBefore": 200,
+      "ok": false,
+      "error": "step-up: HTTP 401 UNAUTHENTICATED"
+    },
+    {
+      "i": 7,
+      "wallet": "0x9e9B2E543248b1B7Be60F2C878b863D4cb189d07",
+      "sessionBefore": 200,
+      "ok": false,
+      "error": "step-up: HTTP 401 UNAUTHENTICATED"
+    },
+    {
+      "i": 8,
+      "wallet": "0x9f5711675282984b4E7715aBDB413682E8B47942",
+      "sessionBefore": 200,
+      "ok": false,
+      "error": "step-up: HTTP 401 UNAUTHENTICATED"
+    },
+    {
+      "i": 9,
+      "wallet": "0xf5AaDCb1f1C4C725734783006Dc969fF1D1C079c",
+      "sessionBefore": 200,
+      "ok": false,
+      "error": "step-up: HTTP 401 UNAUTHENTICATED"
+    },
+    {
+      "i": 10,
+      "wallet": "0xB29b96F523224e956140b11ae6fd65be90d6c447",
+      "sessionBefore": 200,
+      "ok": false,
+      "error": "step-up: HTTP 401 UNAUTHENTICATED"
+    },
+    {
+      "i": 11,
+      "wallet": "0x23534109A8BD83c9e7Def0d2FD43fa14fA0ff226",
+      "sessionBefore": 200,
+      "ok": false,
+      "error": "step-up: HTTP 401 UNAUTHENTICATED"
+    }
+  ],
+  "gasUsed": {
+    "n": 1,
+    "mean": 34294,
+    "sd": null,
+    "min": 34294,
+    "p50": 34294,
+    "p95": 34294,
+    "p99": null,
+    "max": 34294
+  },
+  "apiMs": {
+    "n": 1,
+    "mean": 15989.406600000337,
+    "sd": null,
+    "min": 15989.406600000337,
+    "p50": 15989.406600000337,
+    "p95": 15989.406600000337,
+    "p99": null,
+    "max": 15989.406600000337
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-11-24T17:09:11.753Z",
+  "contract": "0xce1D819DE147d4a1b9D7181023Bbf909184A7Eca",
+  "deploymentBlock": 12203901,
+  "head": 12203943,
+  "before": {
+    "request": "eth_getLogs blocks 0..12203943 (what the guard sent before the fix)",
+    "httpStatus": 400,
+    "error": {
+      "code": -32600,
+      "message": "Under the Free tier plan, you can make eth_getLogs requests with up to a 10 block range. Based on your parameters, this block range should work: [0x0, 0x9]. Upgrade to PAYG for expanded block range."
+    },
+    "logs": null
+  },
+  "after": {
+    "request": "eth_getLogs blocks 12203901..12203943 in pieces of at most 10",
+    "pieces": 5,
+    "failedPieces": 0,
+    "logsFound": 3
+  }
+}

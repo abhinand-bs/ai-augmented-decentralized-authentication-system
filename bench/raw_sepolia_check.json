@@ -1,0 +1,46 @@
+{
+  "status": "BLOCKED: not deployed on Sepolia",
+  "config": {
+    "backendChainId": 31337,
+    "backendRpcIsLocal": true,
+    "sepoliaDeploymentFile": false,
+    "deploymentsTableRows": 0,
+    "hardhatSepoliaNetworkNeeds": [
+      "SEPOLIA_RPC_URL",
+      "DEPLOYER_PRIVATE_KEY (funded)",
+      "GUARDIAN_ADDRESS",
+      "ETHERSCAN_API_KEY (optional)"
+    ],
+    "presentInEnvironment": []
+  },
+  "publicChain": {
+    "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+    "observedAt": "2026-11-24T15:45:30.273Z",
+    "chainId": 11155111,
+    "blockNumber": 12203538,
+    "blockTimestamp": "2026-11-24T15:45:24.000Z",
+    "baseFeeWei": "19",
+    "gasPriceWei": "21",
+    "suggestedTipWei": "2",
+    "backendEffectivePriceWei": "100000019"
+  },
+  "estimate": {
+    "gasUnitsSource": "LOCAL Hardhat receipts of this run (max per call type); same bytecode and calls on Sepolia",
+    "plan": {
+      "deployments": 1,
+      "registrations": 113,
+      "revocations": 12
+    },
+    "deployGas": "1191884",
+    "registrationGasMax": "50496",
+    "revocationGasMax": "33094",
+    "totalGas": "7295060",
+    "ethAtBackendFeeRuleNow": 0.00072950613860614,
+    "ethAtConfiguredCap50Gwei": 0.364753
+  },
+  "missing": [
+    "a funded Sepolia deployer/operator key (DEPLOYER_PRIVATE_KEY, then BLOCKCHAIN_OPERATOR_PRIVATE_KEY)",
+    "a Sepolia RPC URL with an API key (SEPOLIA_RPC_URL)",
+    "a guardian address (GUARDIAN_ADDRESS)"
+  ]
+}

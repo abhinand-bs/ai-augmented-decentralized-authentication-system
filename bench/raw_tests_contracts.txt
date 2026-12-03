@@ -1,0 +1,45 @@
+
+
+  WalletRegistry with a contract guardian (2-of-3 multisig test double)
+    ✔ one owner alone cannot act; two owners can pause the registry (877ms)
+    ✔ the multisig replaces a stolen operator key, voiding its waiting requests (57ms)
+    ✔ the multisig can revoke and cancel; its owners have no rights of their own
+    ✔ a stranger cannot use the multisig, and the registry holds no ETH sent with a guardian call
+
+  WalletRegistry refusals
+    ✔ requestActivation: only the operator, never while paused, never for the zero address (42ms)
+    ✔ pause: not by a stranger, and not twice
+    ✔ requestUnpause: not twice; executeUnpause: only the operator and only while paused
+    ✔ cancelUnpause: not by a stranger, and only when one is waiting
+    ✔ setGuardian: only the guardian, never zero, never the operator
+    ✔ delay bounds: the largest delay is accepted, and a request whose end would overflow reverts
+
+  WalletRegistry model-based (fast-check)
+    ✔ agrees with the reference model on every random sequence, and the invariants hold (11375ms)
+
+  WalletRegistry
+    ✔ CT-01 deployer is the operator; the guardian and the delay are fixed at deployment
+    ✔ CT-01b deployment refuses a missing guardian, the operator as its own guardian, and no delay
+    ✔ CT-02 operator registers a wallet
+    ✔ CT-03 only the operator registers: not another account, not the wallet, not the guardian
+    ✔ CT-04 zero address is rejected by every wallet mutator
+    ✔ CT-05 second registration reverts, also after revocation
+    ✔ CT-06 revoke takes effect at once, by the operator or the guardian
+    ✔ CT-07 reactivation must be requested and can only be carried out after the delay (55ms)
+    ✔ CT-08 accounts without a role cannot revoke or reactivate; the wallet cannot free itself
+    ✔ CT-09 unregistered wallet status is empty
+    ✔ CT-10 registeredAt survives revoke and reactivation
+    ✔ the operator or the guardian can cancel a waiting reactivation; revoking again also clears it (40ms)
+    ✔ while paused nothing can register or be reactivated, but revoking still works
+    ✔ lifting a pause also waits, and can be cancelled
+    ✔ a stolen operator key cannot restore access at once and is undone by the guardian (58ms)
+    ✔ only the guardian manages the keys, and the two keys stay different
+    ✔ each wallet has its own independent record
+    ✔ holds no funds: plain transfers and unknown calls are rejected
+    ✔ exposes exactly the intended interface, none of it payable
+    ✔ a wallet can never return to the unregistered state (41ms)
+    ✔ each state change costs constant, small gas (no loops, a fixed number of storage slots)
+
+
+  32 passing (13s)
+

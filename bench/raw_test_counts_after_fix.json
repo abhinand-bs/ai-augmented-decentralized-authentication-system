@@ -1,0 +1,64 @@
+{
+  "measuredAt": "2026-11-24T18:06:47.549Z",
+  "commit": "4d5f4ae",
+  "suites": [
+    {
+      "name": "Backend unit (JUnit, surefire)",
+      "command": "mvnw clean verify -Pblockchain-it",
+      "total": 218,
+      "passed": 218,
+      "failed": 0,
+      "skipped": 0,
+      "reportFiles": 29
+    },
+    {
+      "name": "Backend integration (JUnit, failsafe; incl. chain, Redis, load tags)",
+      "command": "same run",
+      "total": 224,
+      "passed": 224,
+      "failed": 0,
+      "skipped": 0,
+      "reportFiles": 38
+    },
+    {
+      "name": "Smart contract (Hardhat/Mocha)",
+      "command": "npx hardhat test",
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0,
+      "total": 32
+    },
+    {
+      "name": "Frontend unit (Vitest)",
+      "command": "npx vitest run",
+      "total": 88,
+      "passed": 88,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "Frontend end-to-end (Playwright, mocked API)",
+      "command": "npx playwright test",
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "total": 19
+    },
+    {
+      "name": "SUS scorer (node:test), added in bench/ by this work",
+      "command": "node --test bench/sus.test.mjs",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "totals": {
+    "total": 588,
+    "passed": 588,
+    "failed": 0,
+    "skipped": 0
+  },
+  "paperClaim": 371
+}

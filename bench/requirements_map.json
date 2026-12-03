@@ -1,0 +1,14 @@
+{
+  "analysedAt": "2026-11-24",
+  "commit": "4d5f4ae",
+  "note": "State of the repository before this work, from reading the code, docs/VERIFICATION.md, docs/SEPOLIA.md and docs/DEPLOYMENTS.md.",
+  "rows": [
+    { "id": "1a", "requirement": "Sign-in latency", "before": "partial", "evidence": "backend/src/test/java/com/blockauth/LoadSmokeIT.java; docs/VERIFICATION.md", "detail": "Only an integration smoke test with a chain stand-in (not a benchmark); no stage breakdown, no real chain read." },
+    { "id": "1b", "requirement": "Gas per registration", "before": "missing", "evidence": "contracts/test/WalletRegistry.test.js", "detail": "A contract test asserts gas stays constant and small; no gas figures recorded from receipts." },
+    { "id": "1b", "requirement": "Gas per revocation", "before": "missing", "evidence": "contracts/test/WalletRegistry.test.js", "detail": "Same as registration: no recorded receipt figures." },
+    { "id": "1c", "requirement": "Behaviour under load (100 concurrent sign-ins)", "before": "partial", "evidence": "backend/src/test/java/com/blockauth/LoadSmokeIT.java", "detail": "50 concurrent logins in a test with a chain stand-in; no ramp, no 100, no real chain." },
+    { "id": "1*", "requirement": "Public testnet (Sepolia)", "before": "missing", "evidence": "docs/SEPOLIA.md; docs/DEPLOYMENTS.md; contracts/hardhat.config.js", "detail": "Deployment scripts and a local rehearsal (chain ID 11155111) exist; no live deployment, no funded key, no RPC URL configured." },
+    { "id": "1d", "requirement": "Automated test count (paper: 371)", "before": "partial", "evidence": "docs/VERIFICATION.md", "detail": "Counts recorded per suite on 2026-11-23; no single total; 371 does not appear in the repository." },
+    { "id": "2", "requirement": "Usability study, SUS, vs password login", "before": "missing", "evidence": "(none)", "detail": "No study material, no SUS scorer, no participant data. BlockAuth has no password login (wallet-only by design)." }
+  ]
+}
