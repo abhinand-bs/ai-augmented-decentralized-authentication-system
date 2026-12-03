@@ -43,7 +43,7 @@ class WalletRegistryClientLockTest {
 				new BlockAuthProperties.Blockchain("http://127.0.0.1:1", 31337,
 						"0x5FbDB2315678afecb367f032d93F642f64180aa3", "0x" + "22".repeat(32)));
 		ChainTxSettings settings = new ChainTxSettings(Duration.ofSeconds(1), 1, Duration.ofMillis(300), 200_000, 200,
-				BigDecimal.ONE);
+				BigDecimal.ONE, 0, 0);
 		WalletRegistryClient client = new WalletRegistryClient(web3j, properties, settings, settings.receiptTimeout(),
 				ChainWriteLock.NONE);
 

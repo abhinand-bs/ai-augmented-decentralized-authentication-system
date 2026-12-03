@@ -33,6 +33,7 @@ import org.web3j.protocol.Web3jService;
 import org.web3j.protocol.core.Request;
 import org.web3j.protocol.core.Response;
 import org.web3j.protocol.core.methods.response.EthGasPrice;
+import org.web3j.protocol.exceptions.ClientConnectionException;
 import org.web3j.protocol.http.HttpService;
 import org.web3j.utils.Numeric;
 import org.web3j.protocol.core.DefaultBlockParameter;
@@ -206,8 +207,31 @@ public class WalletRegistryClient {
 		}
 	}
 
-	/** Wallets for which an ActivationRequested event was emitted in blocks {@code from} to {@code to}. */
+	/** The first block the event log is read from (the contract's deployment block on a public network). */
+	public long logsFromBlock() {
+		return tx.logsFromBlock();
+	}
+
+	/**
+	 * Wallets for which an ActivationRequested event was emitted in blocks {@code from} to {@code to}. Read in
+	 * pieces of at most {@code logsMaxRange} blocks when the provider limits eth_getLogs; any piece that fails
+	 * fails the whole read, so a gap is never mistaken for "no requests".
+	 */
 	public Set<String> walletsWithActivationRequests(long from, long to) {
+		long step = tx.logsMaxRange() > 0 ? tx.logsMaxRange() : Long.MAX_VALUE;
+		Set<String> wallets = new LinkedHashSet<>();
+		for (long start = from; start <= to; ) {
+			long end = to - start < step ? to : start + step - 1;
+			wallets.addAll(activationRequests(start, end));
+			if (end == to) {
+				break;
+			}
+			start = end + 1;
+		}
+		return wallets;
+	}
+
+	private Set<String> activationRequests(long from, long to) {
 		EthFilter filter = new EthFilter(DefaultBlockParameter.valueOf(BigInteger.valueOf(from)),
 				DefaultBlockParameter.valueOf(BigInteger.valueOf(to)), contractAddress)
 			.addSingleTopic(EventEncoder.encode(ACTIVATION_REQUESTED));
@@ -441,16 +465,33 @@ public class WalletRegistryClient {
 		return operatorBalanceWei().compareTo(Convert.toWei(tx.lowBalanceEth(), Convert.Unit.ETHER).toBigInteger()) < 0;
 	}
 
+	/**
+	 * Waits until the sent transaction is mined and confirmed, for at most the receipt timeout. The transaction is
+	 * already on its way, so one slow or failed read (a public RPC sometimes takes longer than the read timeout) is
+	 * not a failure: it is logged and the wait goes on. Only at the deadline is the outcome decided: still no
+	 * answer from the node means BLOCKCHAIN_UNAVAILABLE, answers without enough confirmations BLOCKCHAIN_TIMEOUT.
+	 */
 	private TransactionReceipt awaitReceipt(String txHash) {
 		long deadline = System.nanoTime() + receiptTimeout.toNanos();
 		try {
 			while (true) {
-				Optional<TransactionReceipt> receipt = web3j.ethGetTransactionReceipt(txHash).send()
-						.getTransactionReceipt();
-				if (receipt.isPresent() && confirmed(receipt.get())) {
-					return receipt.get();
+				Exception readError = null;
+				try {
+					Optional<TransactionReceipt> receipt = web3j.ethGetTransactionReceipt(txHash).send()
+							.getTransactionReceipt();
+					if (receipt.isPresent() && confirmed(receipt.get())) {
+						return receipt.get();
+					}
+				}
+				catch (IOException | ClientConnectionException e) {
+					// Web3j reports a non-2xx answer from the node as ClientConnectionException.
+					readError = e;
+					log.warn("Reading the receipt of {} failed ({}); still waiting", txHash, e.getClass().getSimpleName());
 				}
 				if (System.nanoTime() >= deadline) {
+					if (readError != null) {
+						throw unavailable(readError);
+					}
 					log.error("Transaction {} not confirmed within {}", txHash, receiptTimeout);
 					throw new BlockAuthException(ErrorCode.BLOCKCHAIN_TIMEOUT);
 				}
@@ -461,8 +502,7 @@ public class WalletRegistryClient {
 			Thread.currentThread().interrupt();
 			throw new BlockAuthException(ErrorCode.BLOCKCHAIN_TIMEOUT);
 		}
-		catch (IOException | RuntimeException e) {
-			// Web3j reports a non-2xx answer from the node as an unchecked exception.
+		catch (RuntimeException e) {
 			throw e instanceof BlockAuthException known ? known : unavailable(e);
 		}
 	}

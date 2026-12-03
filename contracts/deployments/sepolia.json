@@ -1,0 +1,15 @@
+{
+  "network": "sepolia",
+  "address": "0xce1D819DE147d4a1b9D7181023Bbf909184A7Eca",
+  "chainId": 11155111,
+  "operator": "0xb58d961e6100313d0164c9C1148CbA8d07B0Bf22",
+  "guardian": "0x6a5962fD37C077017ea07Ed8d3508E9566ce7e95",
+  "delaySeconds": 600,
+  "transactionHash": "0xc42985dda2985d86b2f645369398ca5de3b56a7faff4d34a3e38ad9342ed22fe",
+  "blockNumber": 12203901,
+  "constructorArgs": [
+    "0x6a5962fD37C077017ea07Ed8d3508E9566ce7e95",
+    "600"
+  ],
+  "deployedAt": "2026-11-24T17:00:48.979Z"
+}

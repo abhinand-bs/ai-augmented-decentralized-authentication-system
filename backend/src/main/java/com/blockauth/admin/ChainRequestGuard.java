@@ -28,14 +28,24 @@ public class ChainRequestGuard {
 
 	private static final Logger log = LoggerFactory.getLogger(ChainRequestGuard.class);
 
+	/**
+	 * Already-scanned blocks read again on every run, so a request in a block that a short reorg replaced (same
+	 * height, new contents) is still seen. Six keeps one run within one 10-block eth_getLogs piece.
+	 */
+	// ponytail: fixed overlap; a reorg deeper than this needs block-hash tracking.
+	private static final long REORG_DEPTH = 6;
+
 	private final WalletRegistryClient registry;
 	private final AdminActionRepository actions;
 	private final EmergencyStopService stop;
 	private final AuditService audit;
 	private final com.blockauth.common.JobLock jobs;
 
-	/** The first block not scanned yet. 0 at startup, so the whole chain is checked once. */
-	private long nextBlock;
+	/**
+	 * The first block not scanned yet. At startup the configured first block (the contract's deployment block on
+	 * a public network, 0 locally), so everything since the contract exists is checked once.
+	 */
+	private long nextBlock = -1;
 	/** Wallets seen with a reactivation request; checked on every run until it is gone. */
 	private final Set<String> watched = new LinkedHashSet<>();
 
@@ -48,8 +58,8 @@ public class ChainRequestGuard {
 		this.audit = audit;
 	}
 
-	// ponytail: scans the event log from block 0 after every restart; fine for a local chain, but on a
-	// public network start from the contract's deployment block instead.
+	// ponytail: rescans from the configured first block after every restart; after a long downtime on a public
+	// network that is many small eth_getLogs pieces. Persist the scanned position if restarts become frequent.
 	@Scheduled(cron = "${blockauth.chain-sync.schedule:*/15 * * * * *}")
 	public void scheduledRun() {
 		jobs.runExclusive("chain-request-guard", java.time.Duration.ofMinutes(5), this::check);
@@ -57,14 +67,18 @@ public class ChainRequestGuard {
 
 	public synchronized void check() {
 		try {
+			if (nextBlock < 0) {
+				nextBlock = registry.logsFromBlock();
+			}
 			long latest = registry.blockNumber();
-			if (latest + 1 < nextBlock) {
+			if (latest + 1 < nextBlock && nextBlock > registry.logsFromBlock()) {
 				// The chain was reset: everything it holds is new.
-				nextBlock = 0;
+				nextBlock = registry.logsFromBlock();
 				watched.clear();
 			}
-			if (nextBlock <= latest) {
-				watched.addAll(registry.walletsWithActivationRequests(nextBlock, latest));
+			long from = Math.max(registry.logsFromBlock(), nextBlock - REORG_DEPTH);
+			if (from <= latest) {
+				watched.addAll(registry.walletsWithActivationRequests(from, latest));
 				nextBlock = latest + 1;
 			}
 			watched.removeIf(this::settledActivation);

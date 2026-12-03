@@ -22,6 +22,10 @@ import jakarta.validation.constraints.NotNull;
  * @param gasLimitCap upper bound on the gas limit of one registry transaction
  * @param maxFeeGwei upper bound on the fee per gas the backend will pay; above it the write is refused
  * @param lowBalanceEth below this operator balance a warning is logged and shown to administrators
+ * @param logsFromBlock first block the event log is read from: the contract's deployment block on a public
+ * network (0 reads the whole chain, which providers refuse for a long chain)
+ * @param logsMaxRange most blocks one eth_getLogs request may span, for providers that limit it (Alchemy's free
+ * tier allows 10); 0 means no limit
  */
 @ConfigurationProperties("blockauth.blockchain.tx")
 @Validated
@@ -31,11 +35,13 @@ public record ChainTxSettings(
 		@DefaultValue("10s") @NotNull Duration lockWait,
 		@DefaultValue("200000") @Min(21000) long gasLimitCap,
 		@DefaultValue("200") @Min(1) long maxFeeGwei,
-		@DefaultValue("0.05") @NotNull BigDecimal lowBalanceEth) {
+		@DefaultValue("0.05") @NotNull BigDecimal lowBalanceEth,
+		@DefaultValue("0") @Min(0) long logsFromBlock,
+		@DefaultValue("0") @Min(0) long logsMaxRange) {
 
 	public static ChainTxSettings defaults() {
 		return new ChainTxSettings(Duration.ofSeconds(30), 1, Duration.ofSeconds(10), 200_000, 200,
-				new BigDecimal("0.05"));
+				new BigDecimal("0.05"), 0, 0);
 	}
 
 }

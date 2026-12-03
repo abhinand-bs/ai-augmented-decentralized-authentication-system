@@ -1,9 +1,10 @@
 # Deploying WalletRegistry to Sepolia (optional)
 
 The local Hardhat chain stays the default for development and tests. This guide is for running BlockAuth
-against the public Sepolia test network. **Status: not done yet.** Everything below was rehearsed on a local
-Hardhat node started with chain ID 11155111 (see `docs/IMPLEMENTATION_LOG.md`); the live deployment needs your
-funded key and an RPC URL.
+against the public Sepolia test network. **Status: deployed on 2026-11-24** at
+`0xce1D819DE147d4a1b9D7181023Bbf909184A7Eca` (block 12203901; see `docs/DEPLOYMENTS.md` and
+`contracts/deployments/sepolia.json`). The backend was run against it through Alchemy and measured with `bench/`
+(see `docs/BENCHMARKS.md`). Etherscan source verification is still open: the Etherscan API key used was rejected.
 
 ## 1. What you need
 
@@ -38,6 +39,12 @@ writes `contracts/deployments/sepolia.json` (kept in git: addresses and hashes o
 
     Remove-Item Env:DEPLOYER_PRIVATE_KEY, Env:SEPOLIA_RPC_URL
 
+Alternatively put `SEPOLIA_RPC_URL`, `DEPLOYER_PRIVATE_KEY`, `GUARDIAN_ADDRESS` and (optionally)
+`ETHERSCAN_API_KEY` in the git-ignored `.env.local` and run `node bench/sepolia-preflight.mjs` (read-only checks)
+and then `node bench/sepolia-deploy.mjs`, which runs the same deploy script with those values as process
+environment and checks the result on-chain. That is how the 2026-11-24 deployment was made. The key then sits in a
+file on disk, so use an account created only for Sepolia.
+
 ## 3. Check it (read-only, no key needed)
 
     $env:SEPOLIA_RPC_URL = '<your RPC URL>'
@@ -56,6 +63,14 @@ The check needs no key and sends nothing. Every line must say `OK`.
     BLOCKCHAIN_MAX_FEE_GWEI=50
     CHAIN_SYNC_SCHEDULE=0 * * * * *
     ADMIN_ACTION_DELAY=10m
+    BLOCKCHAIN_LOGS_FROM_BLOCK=<blockNumber from deployments/sepolia.json>
+    BLOCKCHAIN_LOGS_MAX_RANGE=10
+
+The last two are needed with Alchemy's free tier, which answers HTTP 400 to any `eth_getLogs` spanning more than
+10 blocks. Without them the backend's chain-request guard (which watches the contract for reactivation and unpause
+requests BlockAuth did not make) asks for the log from block 0 and fails on every run, so it silently stops
+protecting. Found on the live deployment on 2026-11-24 and fixed: the guard now starts at the deployment block and
+the client reads the log in pieces of at most `BLOCKCHAIN_LOGS_MAX_RANGE` blocks.
 
 `ADMIN_ACTION_DELAY` must be at least `REGISTRY_DELAY_SECONDS` (the backend refuses to start otherwise). The
 backend sends EIP-1559 transactions, warns at startup and on the admin dashboard when the operator balance is

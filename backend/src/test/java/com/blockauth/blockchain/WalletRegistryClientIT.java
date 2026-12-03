@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.io.IOException;
 import java.io.Reader;
+import java.math.BigDecimal;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -42,6 +43,7 @@ import com.blockauth.TestWallet;
 import com.blockauth.common.BlockAuthException;
 import com.blockauth.common.ErrorCode;
 import com.blockauth.config.BlockAuthProperties;
+import com.blockauth.config.ChainTxSettings;
 import com.blockauth.config.SecuritySettings;
 
 import tools.jackson.databind.JsonNode;
@@ -106,6 +108,37 @@ class WalletRegistryClientIT {
 		assertThat(client.activationReadyAt(wallet)).isNull();
 		// The registration time survives revocation and reactivation.
 		assertThat(client.getWalletStatus(wallet)).isEqualTo(registered);
+	}
+
+	/**
+	 * Providers limit how many blocks one eth_getLogs may span (Alchemy's free tier: 10; wider requests are refused
+	 * with HTTP 400). Read in pieces, the request must still be found, never found outside its block, and no piece
+	 * may exceed the limit.
+	 */
+	@Test
+	void activationRequestsAreFoundWhenTheLogIsReadInLimitedPieces() throws IOException {
+		String wallet = new TestWallet().address();
+		client.registerWallet(wallet);
+		client.revokeWallet(wallet);
+		String activation = client.requestActivation(wallet);
+		// The request's own block, not the chain head: another transaction may be mined in between.
+		long head = Web3j.build(new HttpService(config.rpcUrl())).ethGetTransactionReceipt(activation).send()
+			.getTransactionReceipt().orElseThrow().getBlockNumber().longValueExact();
+		for (long range : new long[] { 1, 3, 10 }) {
+			Web3j counted = Mockito.spy(Web3j.build(new HttpService(config.rpcUrl())));
+			WalletRegistryClient limited = new WalletRegistryClient(counted,
+					new BlockAuthProperties("http://localhost:5173", 120, List.of(), config),
+					new ChainTxSettings(Duration.ofSeconds(30), 1, Duration.ofSeconds(10), 200_000, 200, BigDecimal.ONE, 0,
+							range),
+					Duration.ofSeconds(30), ChainWriteLock.NONE);
+			assertThat(limited.walletsWithActivationRequests(head - 7, head)).as("range %d", range).contains(wallet);
+			Mockito.verify(counted, Mockito.times((int) ((8 + range - 1) / range))).ethGetLogs(Mockito.any());
+			assertThat(limited.walletsWithActivationRequests(head - 7, head - 1)).as("range %d", range)
+				.doesNotContain(wallet);
+		}
+		// Leave no request behind: a BlockAuth backend watching the same node would cancel it on its own and mine
+		// a block in the middle of another test.
+		client.cancelActivation(wallet);
 	}
 
 	@Test
@@ -257,6 +290,30 @@ class WalletRegistryClientIT {
 		// The transaction itself was mined, so a retry finds the wallet registered instead of sending again.
 		assertThat(client.getWalletStatus(wallet).valid()).isTrue();
 		assertFails(() -> client.registerWallet(wallet), ErrorCode.BLOCKCHAIN_TX_FAILED);
+	}
+
+	/**
+	 * Seen on Sepolia: one receipt read took longer than the RPC read timeout while the transaction was being
+	 * mined, and the registration was reported as failed although it went through. A few failed reads inside the
+	 * receipt window must not end the wait; the transaction is sent once and its hash returned.
+	 */
+	@Test
+	void aFewFailedReadsWhileWaitingForTheReceiptDoNotFailTheWrite() {
+		String wallet = new TestWallet().address();
+		Web3j flaky = Mockito.spy(Web3j.build(new HttpService(config.rpcUrl())));
+		Mockito.doThrow(new ClientConnectionException("Invalid response received: 502"))
+			.doThrow(new ClientConnectionException("Invalid response received: 502"))
+			.doCallRealMethod()
+			.when(flaky)
+			.ethGetTransactionReceipt(Mockito.anyString());
+		WalletRegistryClient patient = new WalletRegistryClient(flaky,
+				new BlockAuthProperties("http://localhost:5173", 120, List.of(), config), Duration.ofSeconds(20));
+		long nonceBefore = pendingNonce();
+
+		assertThat(patient.registerWallet(wallet)).matches("^0x[0-9a-f]{64}$");
+		assertThat(client.getWalletStatus(wallet).valid()).isTrue();
+		assertThat(pendingNonce()).isEqualTo(nonceBefore + 1);
+		Mockito.verify(flaky, Mockito.atLeast(3)).ethGetTransactionReceipt(Mockito.anyString());
 	}
 
 	@Test
