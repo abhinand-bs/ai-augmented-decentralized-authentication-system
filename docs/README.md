@@ -1475,7 +1475,7 @@ All endpoints are under `/api` on the same origin. Requests and responses are JS
 
 ```text
 .
-├── README.md                          This document
+├── docs/                              This document (docs/README.md), guides, reports, screenshots
 ├── .env.example                       Configuration template (placeholders only)
 ├── docker-compose.yml                 Optional local stack (3 services)
 │
@@ -1546,7 +1546,7 @@ All endpoints are under `/api` on the same origin. Requests and responses are JS
 ├── postman/
 │   └── BlockAuth.postman_collection.json   84 API requests in 6 folders
 │
-└── security-tests/zap/               OWASP ZAP scan notes and API description
+└── security-tests/zap/               OWASP ZAP API description (scan notes: docs/ZAP_SCANS.md)
 ```
 
 ---
@@ -1679,7 +1679,7 @@ Open `http://localhost:3000`. `docker compose down` erases the chain — deploy 
 | Chain integration tests | Tagged `blockchain` | `cd backend; .\mvnw.cmd verify -Pblockchain-it` |
 | Frontend build | Compiles (326 KB JS) | `cd frontend; npm run build` |
 | Postman collection | 84 requests | Import + run against local stack |
-| OWASP ZAP scans | 0 High/Medium alerts | See `security-tests/zap/README.md` |
+| OWASP ZAP scans | 0 High/Medium alerts | See `docs/ZAP_SCANS.md` |
 
 ### Test Coverage by Module
 
@@ -1980,7 +1980,7 @@ key: never commit them.
 | Backend Redis tests (two instances; needs a password-protected Redis) | `cd backend; .\mvnw.cmd verify -Dit.test="Redis*IT" -Dit.excludedGroups=` |
 | Backend load smoke test (50 logins) | `cd backend; .\mvnw.cmd verify -Dit.test=LoadSmokeIT -Dit.excludedGroups=` |
 | Frontend lint, unit tests with coverage, build, bundle check | `cd frontend; npm run lint; npm run test:coverage; npm run build; npm run check:bundle` |
-| Frontend end-to-end (Playwright, mocked API; full-stack and live runs in `frontend/e2e/README.md`) | `cd frontend; npm run test:e2e` |
+| Frontend end-to-end (Playwright, mocked API; full-stack and live runs in `docs/E2E_TESTS.md`) | `cd frontend; npm run test:e2e` |
 
 CI (`.github/workflows/ci.yml`) runs these on every push. The integration tests empty the tables of the database in
 `TEST_DB_*` before every test: never point it at the application's database.
@@ -2004,9 +2004,9 @@ CI (`.github/workflows/ci.yml`) runs these on every push. The integration tests 
 | `docs/RISK_MODEL.md` | The anomaly model: features, training, modes, evaluation |
 | `docs/SEPOLIA.md`, `docs/DEPLOYMENTS.md` | Public test network setup; deployment records |
 | `docs/AUDIT.md`, `docs/VERIFICATION.md`, `docs/IMPLEMENTATION_LOG.md` | Audit findings and fixes; verification results; work log |
-| `BLOCKAUTH_NEW_FEATURES.md` | The new features in simple English, with live test results |
-| `BLOCKAUTH_LIVE_TEST_REPORT.md` | Live test of the full stack, with screenshots |
-| `MENTOR_DEMO_GUIDE.md` | How to run and present the project |
+| `docs/BLOCKAUTH_NEW_FEATURES.md` | The new features in simple English, with live test results |
+| `docs/BLOCKAUTH_LIVE_TEST_REPORT.md` | Live test of the full stack, with screenshots |
+| `docs/MENTOR_DEMO_GUIDE.md` | How to run and present the project |
 
 ## Team
 

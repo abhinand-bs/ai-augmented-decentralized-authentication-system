@@ -2,9 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 // Two layers. "ui": the production build served by `vite preview`, every /api call answered by a mock in the
 // test (fast, no backend). "fullstack": the dev server against a real backend and Hardhat node; opt-in with
-// E2E_FULLSTACK=1 because it needs those running (see e2e/README.md).
+// E2E_FULLSTACK=1 because it needs those running (see docs/E2E_TESTS.md).
 const fullstack = process.env.E2E_FULLSTACK === '1';
-// E2E_LIVE=1: the live run (e2e/live.spec.js) against a stack that is already running; see e2e/README.md.
+// E2E_LIVE=1: the live run (e2e/live.spec.js) against a stack that is already running; see docs/E2E_TESTS.md.
 const live = process.env.E2E_LIVE === '1';
 
 export default defineConfig({

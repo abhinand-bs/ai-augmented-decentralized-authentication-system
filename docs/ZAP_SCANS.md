@@ -27,7 +27,7 @@ small groups. Restart the backend afterwards to clear the limits.
 
 ## API scan with an administrator session
 
-`blockauth-get-api.json` describes the read endpoints (GET only, so the scan cannot sign the session
+`security-tests/zap/blockauth-get-api.json` describes the read endpoints (GET only, so the scan cannot sign the session
 out). The API allows 120 requests a minute per address; slow ZAP down below that, otherwise most
 requests are answered 429 and never reach the endpoints. Sign in as an administrator and pass the
 session cookie through ZAP's replacer (PowerShell):

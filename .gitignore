@@ -38,6 +38,7 @@ newman/
 *.log
 *.tmp
 *.swp
+bench/raw_backend_pid.txt
 
 # IDE and OS metadata
 .idea/

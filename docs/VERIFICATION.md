@@ -38,7 +38,7 @@ Every row was run on this machine (Windows 11, Java 21.0.11, Node 24.16, Docker 
 | Docker | default stack up (override: local database instead of Neon, ports 13000/18545), deploy, sign-ins through nginx | pass | backend healthy; SPA and deep links 200; headers present; 3 registrations and logins; every client recorded as `172.29.53.1` (Docker Desktop gateway) | — |
 | CI | `actionlint` (Docker image) on `.github/workflows/*.yml` | pass | 0 findings; every action pinned to a commit SHA | — |
 | Clean clone | fresh clone of the branch, no `.env.local`: contracts `npm ci` + tests, frontend `npm ci` + lint + tests + build + bundle check, backend `mvnw verify` (local PostgreSQL) | pass after one fix | at `3ef7808`: contracts 32 passing; backend 214 unit + 198 IT, 0 failures, 1 skipped (the developer-config test, by design); frontend lint, build and bundle check OK but **coverage below the floor** (A-31). After adding tests, a second fresh clone at `3aa9cbd`: lint OK, 88 tests, floor met, build and bundle check OK | ~6 min |
-| ZAP | baseline scan of the Docker stack | pass | `zap-baseline.py` (zap-stable, `--memory 4g`) on the Docker stack: 0 FAIL, 63 PASS, 5 WARN; after adding `Permissions-Policy`: 0 FAIL, 64 PASS, 4 WARN (see `security-tests/zap/README.md`). Active scan not run this time | ~2 min |
+| ZAP | baseline scan of the Docker stack | pass | `zap-baseline.py` (zap-stable, `--memory 4g`) on the Docker stack: 0 FAIL, 63 PASS, 5 WARN; after adding `Permissions-Policy`: 0 FAIL, 64 PASS, 4 WARN (see `docs/ZAP_SCANS.md`). Active scan not run this time | ~2 min |
 
 ## Screenshots
 

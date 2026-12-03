@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { existsSync, mkdirSync } from 'node:fs';
 import { installWallet, testWallet } from './wallet.js';
 
-// Against the real backend and a local Hardhat node (see e2e/README.md). The admin key's address must be listed
+// Against the real backend and a local Hardhat node (see docs/E2E_TESTS.md). The admin key's address must be listed
 // in the backend's BLOCKAUTH_ADMIN_WALLETS. Every run uses a fresh user wallet.
 const ADMIN = testWallet('admin');
 // The administrator keeps its browser (device cookie) between runs, like a real administrator would. A fresh

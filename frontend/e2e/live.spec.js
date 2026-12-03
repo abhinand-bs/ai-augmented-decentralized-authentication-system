@@ -1,14 +1,14 @@
 // Live end-to-end run against the REAL stack (backend instances on the Neon test branch, Redis, Hardhat,
 // Mailpit). Nothing here is mocked except MetaMask itself: the wallet stub signs with real keys. Different client
 // networks are simulated with X-Forwarded-For, which the local proxy passes to a backend that trusts it.
-// Run: E2E_LIVE=1 npx playwright test (see e2e/README.md). Phase "enforce" needs the backend in ENFORCE mode.
+// Run: E2E_LIVE=1 npx playwright test (see docs/E2E_TESTS.md). Phase "enforce" needs the backend in ENFORCE mode.
 import { expect, test } from '@playwright/test';
 import { createHmac } from 'node:crypto';
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { Interface, Wallet } from 'ethers';
 import { installWallet, testWallet } from './wallet.js';
 
-const SHOTS = process.env.LIVE_SHOTS || '../BlockAuth-Feature-Screenshots';
+const SHOTS = process.env.LIVE_SHOTS || '../docs/BlockAuth-Feature-Screenshots';
 // Every browser: 1280x720 CSS pixels at 1.5x, so a viewport screenshot is exactly 1920x1080 and the app's
 // 1120-pixel content column fills the frame.
 const VIEW = { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 };

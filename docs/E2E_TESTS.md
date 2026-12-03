@@ -1,5 +1,7 @@
 # End-to-end tests (Playwright, Chromium)
 
+Run the commands below from `frontend/`; the test files named here are in `frontend/e2e/`.
+
 `window.ethereum` is replaced by a stub (`wallet.js`) whose `personal_sign` signs for real, in Node, with a test
 key derived from a label (`ethers` is a dev dependency only; the production bundle contains no web3 library,
 checked in CI). Install the browser once: `npx playwright install chromium`.
@@ -34,7 +36,7 @@ administrator's device file in `e2e/.state/` (the test does this for you).
 ## Live run against the real stack: `E2E_LIVE=1 npx playwright test`
 
 `live.spec.js` drives every risk scenario and the admin features against real services; results go to
-`live-results/live-results.jsonl`, screenshots to `../BlockAuth-Live-Test-Screenshots/`. It needs:
+`live-results/live-results.jsonl`, screenshots to `../docs/BlockAuth-Live-Test-Screenshots/`. It needs:
 
 - backend A on 8080 and backend B on 18081, both with the `redis` profile, the same Redis and the **test** database
   (never the main one), mail to Mailpit (127.0.0.1:1025, web 8025), `TRUSTED_PROXIES=127.0.0.1/32, ::1/128`,

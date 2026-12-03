@@ -320,7 +320,7 @@ What was **not** run, and why (first round; the Postman collection was run on 24
 
 - **Postman collection (84 requests at the time; 99 since November 2026):** it needs a running stack and session cookies copied from a
   browser. Not run in the first round.
-- **OWASP ZAP:** not run again. The earlier results are in `security-tests/zap/README.md`: no High or
+- **OWASP ZAP:** not run again. The earlier results are in `docs/ZAP_SCANS.md`: no High or
   Medium alerts, last run 19 October 2026.
 - **Burp Suite:** not installed on this machine.
 - **A separate attack script** sending live attacks at the running app was started but not used. The same

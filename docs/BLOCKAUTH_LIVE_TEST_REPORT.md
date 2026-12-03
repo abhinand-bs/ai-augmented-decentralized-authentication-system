@@ -204,7 +204,7 @@ No real user data was deleted or changed.
 
 ## 12. How to repeat
 
-The services each phase needs are listed in `frontend/e2e/README.md` (section "Live run"). Then, in `frontend/` (Bash syntax;
+The services each phase needs are listed in `docs/E2E_TESTS.md` (section "Live run"). Then, in `frontend/` (Bash syntax;
 PowerShell: `$env:E2E_LIVE='1'; $env:LIVE_PHASE='lift'; npx playwright test`):
 
 ```
